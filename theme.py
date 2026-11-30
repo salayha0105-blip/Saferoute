@@ -118,7 +118,8 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
   box-shadow: 0 0 0 12px rgba(224, 43, 43, .16), 0 0 0 24px rgba(224, 43, 43, .08), 0 10px 22px rgba(224, 43, 43, .35) !important;
   animation: sosPulse 2.2s ease-in-out infinite; }
 .st-key-panic button:hover { background: #c81f1f !important; }
-.st-key-panic button p { font-weight: 700 !important; font-size: .95rem !important; color: #fff !important; line-height: 1.3; white-space: normal; padding: 0 14px; }
+.st-key-panic button p { font-weight: 500 !important; font-size: .78rem !important; color: #fff !important; line-height: 1.3; white-space: normal; padding: 0 14px; opacity: .92; }
+.st-key-panic button p::before { content: "SOS"; display: block; font-size: 2.4rem; font-weight: 700; letter-spacing: .04em; line-height: 1.05; opacity: 1; }
 @keyframes sosPulse { 50% { box-shadow: 0 0 0 16px rgba(224, 43, 43, .14), 0 0 0 32px rgba(224, 43, 43, .06), 0 10px 22px rgba(224, 43, 43, .35); } }
 /* quick-call tiles */
 .hotlines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

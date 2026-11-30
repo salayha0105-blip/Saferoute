@@ -78,7 +78,8 @@ def _panic_dialog(location):
 
 
 def panic_button(location):
-    if st.button("🆘  PANIC: get help now", type="primary", use_container_width=True, key="panic"):
+    # The big "SOS" word on the round button is added by CSS (theme.py); the label is the small line under it.
+    if st.button("PANIC: get help now", type="primary", use_container_width=True, key="panic"):
         _panic_dialog(location)
 
 
