@@ -7,13 +7,8 @@ only. Black top bar and sidebar, grey cards, dark plum buttons, the Poppins
 font. Red is used only for SOS / emergency parts.
 
 The top bar is black and the page is road grey, like the road in the S logo.
-The bar still shows the sky at the chosen time of night:
-  6 PM  -> sunset icon
-  9 PM  -> dusk, first stars
-  11 PM -> night, moon and twinkling stars
+The bar shows only the app name, big.
 """
-
-import random
 
 import streamlit as st
 
@@ -69,10 +64,10 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 [data-testid="stMainBlockContainer"] > div { gap: 0.6rem; }
 
 /* the top bar: black like the night road, with the sky at the chosen time */
-.sky { position: relative; overflow: hidden; border-radius: 18px; padding: 12px 22px; margin-bottom: 4px; color: #fff;
+.sky { position: relative; overflow: hidden; border-radius: 18px; padding: 14px 24px; margin-bottom: 4px; color: #fff; background: #000;
        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
        box-shadow: 0 10px 26px rgba(0, 0, 0, .45); border: 1px solid var(--line); }
-.sky h1 { font-family: "Poppins", sans-serif !important; font-weight: 600 !important; margin: 0; padding: 0; font-size: 1.45rem;
+.sky h1 { font-family: "Poppins", sans-serif !important; font-weight: 700 !important; margin: 0; padding: 0; font-size: 2.1rem;
           color: #fff; line-height: 1.15; white-space: nowrap; }
 .sky p { margin: 0; font-size: .92rem; opacity: .95; flex: 1; min-width: 200px; }
 .sky .chip { display: inline-block; margin-right: 44px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
@@ -169,30 +164,14 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 </style>
 """
 
-SKY = {
-    "6 PM": ("s6pm", "🌇", 0, "Sunset in Gulberg. Shops are open and streets are busy."),
-    "9 PM": ("s9pm", "🌆", 10, "Dusk. Some lanes get quieter, the main roads stay bright."),
-    "11 PM": ("s11pm", "🌙", 26, "Late night. This is when the safer route matters most."),
-}
-
-
 def apply_theme():
     st.markdown(CSS, unsafe_allow_html=True)
 
 
 def sky_banner(slot_label):
-    cls, icon, n_stars, line = SKY[slot_label]
-    rng = random.Random(7)                      # same stars every time (no jumping around)
-    stars = "".join(
-        f'<span class="star" style="left:{rng.uniform(2, 92):.1f}%;top:{rng.uniform(6, 90):.1f}%;'
-        f'animation-delay:{rng.uniform(0, 2.4):.2f}s"></span>'
-        for _ in range(n_stars))
-    st.markdown(
-        f'<div class="sky {cls}">{stars}<div class="moon">{icon}</div>'
-        f'<h1>Safe Route Lahore</h1>'
-        f'<p>Find the <b>safer</b> way home, apa. 💛 {line}</p>'
-        f'<span class="chip">📍 Gulberg III pilot · {slot_label} · synthetic data</span></div>',
-        unsafe_allow_html=True)
+    """The black top bar: only the app name, big (Snaf's choice, round 6).
+    The time and the "synthetic data" note are still shown in the sidebar."""
+    st.markdown('<div class="sky"><h1>Safe Route Lahore</h1></div>', unsafe_allow_html=True)
 
 
 def _icon_uri():
