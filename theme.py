@@ -6,10 +6,11 @@ The look (taken from the SheRoute prototype): plum and soft-pink accents,
 white cards on a light grey background, the Poppins font, and red used
 only for the SOS / emergency parts.
 
-The plum bar at the top shows the sky at the chosen time of night:
-  6 PM  -> sunset (light plum and pink)
-  9 PM  -> dusk (plum, first stars)
-  11 PM -> night (deep plum, moon and twinkling stars)
+The top bar is black and the page is road grey, like the road in the S logo.
+The bar still shows the sky at the chosen time of night:
+  6 PM  -> sunset icon
+  9 PM  -> dusk, first stars
+  11 PM -> night, moon and twinkling stars
 """
 
 import random
@@ -21,7 +22,7 @@ CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 /* SheRoute look: plum + soft pink, white cards on light grey, red only for SOS. */
-:root { --plum: #76385e; --plum-dark: #5a2747; --pink: #e9a8c8; --pink-soft: #f8e3ee; --bg: #f5f3f5;
+:root { --plum: #76385e; --plum-dark: #5a2747; --pink: #e9a8c8; --pink-soft: #f8e3ee; --bg: #e6e6ea; --road: #2b2b2f;
         --navy: #2a1f2d; --navy-soft: #6e6372; --line: #ece6ec; --sos: #e02b2b; --teal: #22a05a; --amber: #d98a00; }
 
 html, body, .stApp, .stMarkdown, p, label, li, input, textarea, button { font-family: "Poppins", system-ui, sans-serif; }
@@ -67,10 +68,10 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .stTabs [role="tabpanel"] { padding-top: 0.6rem; }
 [data-testid="stMainBlockContainer"] > div { gap: 0.6rem; }
 
-/* the top bar: plum, with the sky at the chosen time */
+/* the top bar: black like the night road, with the sky at the chosen time */
 .sky { position: relative; overflow: hidden; border-radius: 18px; padding: 12px 22px; margin-bottom: 4px; color: #fff;
        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-       box-shadow: 0 10px 26px rgba(118, 56, 94, .25); }
+       box-shadow: 0 10px 26px rgba(0, 0, 0, .25); }
 .sky h1 { font-family: "Poppins", sans-serif !important; font-weight: 600 !important; margin: 0; padding: 0; font-size: 1.45rem;
           color: #fff; line-height: 1.15; white-space: nowrap; }
 .sky p { margin: 0; font-size: .92rem; opacity: .95; flex: 1; min-width: 200px; }
@@ -80,9 +81,9 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .sky .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
              animation: twinkle 2.4s ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .15; transform: scale(.6); } to { opacity: 1; transform: scale(1.2); } }
-.sky.s6pm  { background: linear-gradient(120deg, #c9779d 0%, #9a4a78 55%, #76385e 100%); }
-.sky.s9pm  { background: linear-gradient(120deg, #9a4a78 0%, #76385e 55%, #5a2747 100%); }
-.sky.s11pm { background: linear-gradient(120deg, #5a2747 0%, #45203a 55%, #2f1830 100%); }
+.sky.s6pm  { background: linear-gradient(120deg, #2b2b2f 0%, #151517 100%); }
+.sky.s9pm  { background: linear-gradient(120deg, #222225 0%, #0f0f11 100%); }
+.sky.s11pm { background: linear-gradient(120deg, #18181a 0%, #000000 100%); }
 @media (max-width: 640px) { .sky h1 { font-size: 1.4rem; } .sky .moon { font-size: 24px; right: 12px; } .sky .chip { display: none; } }
 
 /* ---------- serious, trustworthy safety UI ---------- */

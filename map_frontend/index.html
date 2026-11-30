@@ -26,7 +26,7 @@
   :root { --ink:#2a1f2d; --muted:#6e6372; --rose:#76385e; --glass:rgba(255,255,255,.94); --cream:#f5f3f5; }
   html, body { margin:0; padding:0; background:transparent; font-family:"Poppins", system-ui, sans-serif; color:var(--ink); }
   #wrap { position:relative; border-radius:22px; overflow:hidden; box-shadow:0 8px 24px rgba(42,31,45,.12); background:var(--cream); }
-  #map { width:100%; height:600px; background:#f3f0f2; }
+  #map { width:100%; height:600px; background:#ededf0; }
   .leaflet-container { font-family:"Poppins", system-ui, sans-serif; }
   .leaflet-control-zoom a { border-radius:12px !important; color:var(--ink); }
   .leaflet-control-zoom { border:none !important; box-shadow:0 4px 14px rgba(0,0,0,.12) !important; border-radius:12px !important; overflow:hidden; }
@@ -53,7 +53,7 @@
   .pin { width:40px; height:40px; border-radius:50% 50% 50% 4px; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;
          box-shadow:0 6px 14px rgba(0,0,0,.25); border:3px solid #fff; }
   .pin span { transform:rotate(45deg); font-size:19px; }
-  .pin.start { background:#22a05a; }
+  .pin.start { background:#2b2b2f; }
   .pin.goal  { background:#76385e; }
   .drop { animation:drop .55s cubic-bezier(.2,1.6,.4,1); }
   @keyframes drop { from { transform:translateY(-40px) scale(.6); opacity:0 } to { transform:none; opacity:1 } }
@@ -68,7 +68,7 @@
   .place-pop b { font-family:"Poppins", sans-serif; font-size:15px; }
   .place-pop .btns { display:flex; gap:6px; margin-top:8px; }
   .place-pop button { border:none; border-radius:10px; padding:7px 10px; font:600 13px "Poppins", sans-serif; cursor:pointer; color:#fff; }
-  .place-pop .from { background:#22a05a; } .place-pop .to { background:#76385e; }
+  .place-pop .from { background:#2b2b2f; } .place-pop .to { background:#76385e; }
 
   /* Walk me home */
   #walk { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:500; border:none; cursor:pointer;

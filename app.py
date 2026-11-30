@@ -10,9 +10,9 @@ WHAT THE USER DOES:
   2. Picks the time (6, 9 or 11 PM).
      (or clicks any dot on the map and presses "Start here" / "Go here").
   3. Taps the route pills in the map's corner to show or hide each option:
-        Fastest       (grey)   - shortest distance, ignores safety
-        Balanced      (blue)   - a less-safe street counts as up to 4x longer
-        Safety-first  (purple) - a less-safe street counts as up to 11x longer
+        Fastest       (red)    - shortest distance, ignores safety
+        Balanced      (yellow) - a less-safe street counts as up to 4x longer
+        Safety-first  (green)  - a less-safe street counts as up to 11x longer
 
 The map is a custom component (map_component.py + map_frontend/) that stays
 loaded the whole time: changing From / To / time only sends it new data, and
@@ -35,12 +35,13 @@ ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.
 st.set_page_config(page_title="Safe Route Lahore", page_icon=ICON, layout="wide")
 apply_theme()
 
-# Each route option has its own colour and line width.
+# Each route option has a traffic-light colour: red = fastest (ignores safety),
+# yellow = balanced, green = safety-first.
 ROUTE_STYLE = {
     #  mode:          (colour,    emoji, line width)
-    "fastest":       ("#8a8fa3", "⬜", 9),
-    "balanced":      ("#2e8bff", "🟦", 6),
-    "safety-first":  ("#8e3b74", "🟪", 4),
+    "fastest":       ("#e53935", "🟥", 9),
+    "balanced":      ("#f5b301", "🟨", 6),
+    "safety-first":  ("#1e9e55", "🟩", 4),
 }
 SLOT_NAMES = {"6 PM": "6pm", "9 PM": "9pm", "11 PM": "11pm"}
 
