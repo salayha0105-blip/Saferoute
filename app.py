@@ -40,7 +40,7 @@ ROUTE_STYLE = {
     #  mode:          (colour,    emoji, line width)
     "fastest":       ("#8a8fa3", "⬜", 9),
     "balanced":      ("#2e8bff", "🟦", 6),
-    "safety-first":  ("#9b4dff", "🟪", 4),
+    "safety-first":  ("#8e3b74", "🟪", 4),
 }
 SLOT_NAMES = {"6 PM": "6pm", "9 PM": "9pm", "11 PM": "11pm"}
 
