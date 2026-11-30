@@ -195,7 +195,7 @@ def sky_banner(slot_label):
 
 
 def _icon_uri():
-    """The app icon (an "S" drawn as a road on pink) as an inline image."""
+    """The app icon (an "S" drawn as a road on dark plum) as an inline image."""
     import base64
     import os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.svg")
