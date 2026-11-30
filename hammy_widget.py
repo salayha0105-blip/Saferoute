@@ -44,23 +44,23 @@ GREETING = "Salam apa! I'm Hammy, your little brother for the walk. Talk to me o
 HTML = r"""
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --card:#ffffff; --ink:#2b2140; --muted:#8a7f9e; --me:#ffe6da; --him:#efe8ff; --accent:#7c5cff; --rose:#ff4f7b; }
-  * { box-sizing:border-box; font-family:"Nunito", system-ui, sans-serif; }
+  :root { --card:#2b2b30; --ink:#ececf0; --muted:#a6a6ae; --me:#4e2140; --him:#35353b; --accent:#ececf0; --rose:#6b2f55; }
+  * { box-sizing:border-box; font-family:"Poppins", system-ui, sans-serif; }
   body { margin:0; background:transparent; color:var(--ink); }
   .wrap { display:flex; flex-direction:column; gap:10px; }
   #stage { width:100%; height:260px; flex:none; overflow:hidden; position:relative; border-radius:26px;
-           background: radial-gradient(circle at 50% 42%, #fff4fb 0%, #ffe3ef 38%, #eadfff 72%, rgba(234,223,255,0) 100%); }
+           background: radial-gradient(circle at 50% 42%, #3a3a41 0%, #2b2b30 45%, #1f1f23 100%); border:1px solid #3a3a41; }
   #stage canvas { display:block; }
-  #name { position:absolute; top:12px; left:14px; font:600 18px "Fredoka", sans-serif; color:var(--accent);
-          background:#fff; border-radius:999px; padding:3px 12px; box-shadow:0 4px 12px rgba(124,92,255,.15); }
-  #status { position:absolute; bottom:10px; left:0; right:0; text-align:center; font:600 13px "Fredoka", sans-serif; color:var(--muted); }
-  #bubble { position:absolute; top:12px; right:10px; max-width:40%; background:#fff; border-radius:18px 18px 4px 18px; padding:7px 11px;
-            font-size:12px; font-weight:700; box-shadow:0 6px 16px rgba(124,92,255,.18); opacity:0; transform:translateY(6px) scale(.95);
+  #name { position:absolute; top:12px; left:14px; font:600 18px "Poppins", sans-serif; color:var(--accent);
+          background:#141416; border-radius:10px; padding:3px 12px; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+  #status { position:absolute; bottom:10px; left:0; right:0; text-align:center; font:600 13px "Poppins", sans-serif; color:var(--muted); }
+  #bubble { position:absolute; top:12px; right:10px; max-width:40%; background:#35353b; color:var(--ink); border-radius:18px 18px 4px 18px; padding:7px 11px;
+            font-size:12px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.35); opacity:0; transform:translateY(6px) scale(.95);
             transition:opacity .25s, transform .25s; pointer-events:none; }
   #bubble.on { opacity:1; transform:none; }
-  .chat { background:var(--card); border-radius:22px; padding:12px; box-shadow:0 8px 24px rgba(124,92,255,.12);
+  .chat { background:var(--card); border-radius:22px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,.3); border:1px solid #3a3a41;
           flex:1; display:flex; flex-direction:column; min-width:0; }
   #log { flex:none; overflow-y:auto; height:120px; padding:4px; scroll-behavior:smooth; }
   .msg { padding:8px 12px; border-radius:16px; margin:5px 0; max-width:90%; line-height:1.4; font-size:14px; animation:in .25s ease-out; }
@@ -68,15 +68,16 @@ HTML = r"""
   .him { background:var(--him); border-bottom-left-radius:4px; }
   .me { background:var(--me); margin-left:auto; border-bottom-right-radius:4px; }
   .row { display:flex; gap:6px; margin-top:8px; }
-  input { flex:1; min-width:0; padding:10px 14px; border-radius:999px; border:2px solid #eee3f7; background:#fffafd; color:var(--ink); font-size:14px; outline:none; }
-  input:focus { border-color:#c9b8ff; }
+  input { flex:1; min-width:0; padding:10px 14px; border-radius:10px; border:1px solid #3a3a41; background:#35353b; color:var(--ink); font-size:14px; outline:none; }
+  input:focus { border-color:#6b2f55; }
+  input::placeholder { color:#8a8a92; }
   button { border:none; border-radius:999px; width:42px; height:42px; cursor:pointer; font-size:17px; color:white; flex:none;
-           background:linear-gradient(135deg,#7c5cff,#a46bff); transition:transform .12s; }
+           background:#6b2f55; transition:transform .12s; }
   button:hover { transform:scale(1.06); }
-  button.mic { background:linear-gradient(135deg,#ff4f7b,#ff7a59); }
+  button.mic { background:#4e2140; }
   button.mic.on { animation:pulse 1s infinite; }
-  @keyframes pulse { 50% { box-shadow:0 0 0 8px rgba(255,79,123,.25) } }
-  button.ghost { background:#f3eefc; color:var(--ink); font-size:15px; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 8px rgba(107,47,85,.4) } }
+  button.ghost { background:#35353b; color:var(--ink); font-size:15px; }
   .note { font-size:11.5px; color:var(--muted); margin-top:6px; }
 </style></head>
 <body>
