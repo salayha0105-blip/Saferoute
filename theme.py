@@ -2,9 +2,9 @@
 Safe Route Lahore - colours, fonts and the sky banner
 =====================================================
 
-The look (taken from the SheRoute prototype): plum and soft-pink accents,
-white cards on a light grey background, the Poppins font, and red used
-only for the SOS / emergency parts.
+The look (SheRoute layout, Snaf's colours): dark plum, black and road grey
+only. Black top bar and sidebar, grey cards, dark plum buttons, the Poppins
+font. Red is used only for SOS / emergency parts.
 
 The top bar is black and the page is road grey, like the road in the S logo.
 The bar still shows the sky at the chosen time of night:
@@ -21,9 +21,9 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* SheRoute look: plum + soft pink, white cards on light grey, red only for SOS. */
-:root { --plum: #76385e; --plum-dark: #5a2747; --pink: #e9a8c8; --pink-soft: #f8e3ee; --bg: #e6e6ea; --road: #2b2b2f;
-        --navy: #2a1f2d; --navy-soft: #6e6372; --line: #ece6ec; --sos: #e02b2b; --teal: #22a05a; --amber: #d98a00; }
+/* Dark look: dark plum + black + road grey only. Red only for SOS. */
+:root { --plum: #6b2f55; --plum-dark: #4e2140; --plum-tint: #3a2532; --bg: #1f1f23; --road: #2b2b2f; --card: #2b2b30; --card2: #35353b;
+        --navy: #ececf0; --navy-soft: #a6a6ae; --line: #3a3a41; --sos: #e02b2b; --teal: #22a05a; --amber: #d98a00; }
 
 html, body, .stApp, .stMarkdown, p, label, li, input, textarea, button { font-family: "Poppins", system-ui, sans-serif; }
 h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family: "Poppins", sans-serif !important; font-weight: 600 !important; }
@@ -32,17 +32,17 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 /* Nothing fades or goes grey while the app thinks. */
 [data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
 
-/* sidebar: a white phone-style panel */
-[data-testid="stSidebar"] { background: #fff; border-right: 1px solid var(--line); }
+/* sidebar: a black phone-style panel */
+[data-testid="stSidebar"] { background: #141416; border-right: 1px solid var(--line); }
 [data-testid="stSidebar"] [data-testid="stHeading"] h1 { font-size: 1.4rem; }
 [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div,
-[data-testid="stSidebar"] .stTextInput input { border-radius: 10px; border: 1px solid #ddd3dc; background: #fff; }
+[data-testid="stSidebar"] .stTextInput input { border-radius: 10px; border: 1px solid var(--line); background: var(--card2); }
 
 /* buttons: rounded rectangles, plum main action, outlined secondary */
-.stButton > button { border-radius: 12px; font-weight: 600; border: 1.5px solid var(--plum); color: var(--plum);
-  background: #fff; transition: transform .12s, background .15s; }
-.stButton > button:hover { transform: translateY(-1px); background: var(--pink-soft); border-color: var(--plum); color: var(--plum); }
-.stButton > button[kind="primary"] { background: var(--plum); color: #fff; border: none; box-shadow: 0 6px 14px rgba(118, 56, 94, .28); }
+.stButton > button { border-radius: 12px; font-weight: 600; border: 1.5px solid var(--plum); color: var(--navy);
+  background: var(--card2); transition: transform .12s, background .15s; }
+.stButton > button:hover { transform: translateY(-1px); background: var(--plum-tint); border-color: var(--plum); color: var(--navy); }
+.stButton > button[kind="primary"] { background: var(--plum); color: #fff; border: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
 .stButton > button[kind="primary"]:hover { background: var(--plum-dark); color: #fff; }
 .stButton > button[kind="primary"] p { color: #fff; }
 
@@ -51,9 +51,9 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 
 /* tabs as plum pills (like the SheRoute screen titles) */
 .stTabs [role="tablist"] { gap: 10px; border-bottom: none !important; box-shadow: none !important; }
-.stTabs [role="tab"] { background: #fff; border-radius: 10px !important; padding: 7px 22px !important; height: auto !important;
+.stTabs [role="tab"] { background: var(--card); border-radius: 10px !important; padding: 7px 22px !important; height: auto !important;
   border: 1.5px solid var(--plum) !important; }
-.stTabs [role="tab"] p { font-size: .95rem !important; color: var(--plum) !important; }
+.stTabs [role="tab"] p { font-size: .95rem !important; color: var(--navy) !important; }
 .stTabs [role="tab"][aria-selected="true"] { background: var(--plum); }
 .stTabs [role="tab"][aria-selected="true"] p { color: #fff !important; }
 .stTabs [role="tab"]::after, .stTabs [role="tab"]::before { display: none !important; }
@@ -61,7 +61,7 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 
 /* cards for alerts and tables */
 [data-testid="stAlert"], [data-testid="stDataFrame"], [data-testid="stExpander"] { border-radius: 14px; }
-[data-testid="stExpander"] { background: #fff; border: 1px solid var(--line); }
+[data-testid="stExpander"] { background: var(--card); border: 1px solid var(--line); }
 /* Everything fits on one screen: small top gap, no header bar, no page scroll. */
 .block-container { padding-top: 0.8rem !important; padding-bottom: 0 !important; }
 [data-testid="stHeader"] { display: none; }
@@ -71,11 +71,11 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 /* the top bar: black like the night road, with the sky at the chosen time */
 .sky { position: relative; overflow: hidden; border-radius: 18px; padding: 12px 22px; margin-bottom: 4px; color: #fff;
        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-       box-shadow: 0 10px 26px rgba(0, 0, 0, .25); }
+       box-shadow: 0 10px 26px rgba(0, 0, 0, .45); border: 1px solid var(--line); }
 .sky h1 { font-family: "Poppins", sans-serif !important; font-weight: 600 !important; margin: 0; padding: 0; font-size: 1.45rem;
           color: #fff; line-height: 1.15; white-space: nowrap; }
 .sky p { margin: 0; font-size: .92rem; opacity: .95; flex: 1; min-width: 200px; }
-.sky .chip { display: inline-block; margin-right: 44px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
+.sky .chip { display: inline-block; margin-right: 44px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
              border-radius: 10px; padding: 4px 12px; font-weight: 500; font-size: .82rem; }
 .sky .moon { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 30px; filter: drop-shadow(0 0 16px rgba(255,236,170,.8)); }
 .sky .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
@@ -93,12 +93,12 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] p { margin-bottom: 0; }
 [class*="st-key-card_"] .stElementContainer:has(.card-h) { margin-bottom: 2px; }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
-.brand .logo { width: 46px; height: 46px; border-radius: 14px; flex: none; box-shadow: 0 6px 14px rgba(118, 56, 94, .3); }
-.brand .name { font: 600 1.18rem "Poppins", sans-serif; color: var(--plum); line-height: 1.1; }
+.brand .logo { width: 46px; height: 46px; border-radius: 14px; flex: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); }
+.brand .name { font: 600 1.18rem "Poppins", sans-serif; color: var(--navy); line-height: 1.1; }
 .brand .tag { font-size: .76rem; color: var(--navy-soft); font-weight: 500; }
 
-[class*="st-key-card_"] { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 12px;
-  box-shadow: 0 3px 12px rgba(42, 31, 45, .06); gap: .55rem; }
+[class*="st-key-card_"] { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .25); gap: .55rem; }
 /* card titles are plum pills, like the SheRoute screen headers */
 .card-h { display: block; text-align: center; font: 500 .9rem "Poppins", sans-serif; color: #fff; background: var(--plum);
   border-radius: 8px; padding: 5px 10px; margin-bottom: 8px; }
@@ -106,7 +106,7 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 [class*="st-key-card_"] label p { font-weight: 600 !important; color: var(--navy) !important; font-size: .84rem !important; }
 
 /* Emergency card: the big red SOS button with rings */
-.st-key-card_sos { border: 1px solid #f3c9c9; background: #fff; }
+.st-key-card_sos { border: 1px solid #5a2a2a; background: var(--card); }
 .card-h.sos { background: none; color: var(--navy); text-align: left; padding: 0; font-weight: 600; font-size: 1rem;
   display: flex; align-items: center; gap: 8px; }
 .card-h.sos::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sos);
@@ -122,44 +122,45 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 @keyframes sosPulse { 50% { box-shadow: 0 0 0 16px rgba(224, 43, 43, .14), 0 0 0 32px rgba(224, 43, 43, .06), 0 10px 22px rgba(224, 43, 43, .35); } }
 /* quick-call tiles */
 .hotlines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.hotlines span { background: #f6f4f6; border-radius: 12px; padding: 8px 4px; font-size: .72rem; color: var(--sos);
+.hotlines span { background: var(--card2); border-radius: 12px; padding: 8px 4px; font-size: .72rem; color: var(--navy-soft);
   text-align: center; line-height: 1.25; }
-.hotlines b { display: block; color: var(--sos); font-size: 1rem; }
+.hotlines b { display: block; color: #ff5a5a; font-size: 1rem; }
 .hotlines b::before { content: "📞 "; font-size: .8rem; }
 .side-foot { font-size: .74rem; color: var(--navy-soft); margin-top: 10px; line-height: 1.4; }
 
 /* alert cards: clean pop-ups, coloured icon circle */
-.alert { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 16px; padding: 12px 16px;
-  border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(42, 31, 45, .07); margin-bottom: 4px; }
+.alert { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border-radius: 16px; padding: 12px 16px;
+  border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); margin-bottom: 4px; }
 .alert .al-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   font-weight: 700; color: #fff; background: var(--teal); font-size: 16px; }
 .alert .al-title { font: 600 .98rem "Poppins", sans-serif; color: var(--navy); }
 .alert .al-body { font-size: .85rem; color: var(--navy-soft); line-height: 1.45; }
-.alert .al-foot { font-size: .74rem; color: #948a96; margin-top: 4px; }
+.alert .al-foot { font-size: .74rem; color: #8a8a92; margin-top: 4px; }
 .alert.caution .al-icon { background: #f5a524; }
-.alert.urgent { background: #fff7f7; border-color: #f3c9c9; } .alert.urgent .al-icon { background: var(--sos); }
+.alert.urgent { background: #331f22; border-color: #5a2a2a; } .alert.urgent .al-icon { background: var(--sos); }
 .steps { list-style: none; padding: 0; margin: 6px 0; }
 .steps li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--navy); font-size: .9rem; flex-wrap: wrap; }
 .steps .num { min-width: 46px; text-align: center; font-weight: 700; color: #fff; background: var(--sos); border-radius: 8px; padding: 2px 6px; }
 .steps .ok { margin-left: auto; color: var(--teal); font-weight: 600; font-size: .8rem; }
-.calm-note { background: var(--pink-soft); color: var(--plum-dark); border-radius: 12px; padding: 10px 12px; font-size: .86rem; font-weight: 500; }
+.calm-note { background: var(--plum-tint); color: var(--navy); border-radius: 12px; padding: 10px 12px; font-size: .86rem; font-weight: 500; }
 
 .st-key-alerts { position: fixed; top: 14px; right: 22px; width: min(470px, calc(100vw - 32px)); z-index: 999990; gap: .5rem; }
-.st-key-alerts:has(.alert) { background: #fff; border-radius: 18px; padding: 10px 12px 12px;
-  box-shadow: 0 18px 44px rgba(42, 31, 45, .22); border: 1px solid var(--line); }
+.st-key-alerts:has(.alert) { background: var(--card); border-radius: 18px; padding: 10px 12px 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5); border: 1px solid var(--line); }
 .st-key-alerts .alert { box-shadow: none; border: none; margin: 0; }
 .st-key-alerts button[kind="primary"] { background: var(--sos) !important; box-shadow: 0 8px 18px rgba(224, 43, 43, .3) !important; }
-.st-key-alerts button[kind="secondary"] { background: #fff; }
+.st-key-alerts button[kind="secondary"] { background: var(--card2); }
 .st-key-alerts [data-testid="stProgress"] div[role="progressbar"] > div > div { background: var(--sos); }
-[data-testid="stDialog"] [role="dialog"] { border-radius: 20px; }
+[data-testid="stDialog"] [role="dialog"] { border-radius: 20px; background: var(--card); }
+[data-testid="stDataFrame"] { border: 1px solid var(--line); }
 
 /* route summary strip above the map */
 .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 2px; }
-.stat { display: flex; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px;
-  padding: 9px 12px; box-shadow: 0 3px 12px rgba(42, 31, 45, .05); min-width: 0; }
+.stat { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 9px 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); min-width: 0; }
 .stat .ic { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px;
-  background: var(--pink-soft) !important; }
-.stat .k { font-size: .68rem; font-weight: 600; color: var(--plum); text-transform: uppercase; letter-spacing: .04em; }
+  background: var(--card2) !important; }
+.stat .k { font-size: .68rem; font-weight: 600; color: var(--navy-soft); text-transform: uppercase; letter-spacing: .04em; }
 .stat .v { font: 600 .98rem "Poppins", sans-serif; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat .s { font-size: .72rem; color: var(--navy-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat > div:last-child { min-width: 0; }

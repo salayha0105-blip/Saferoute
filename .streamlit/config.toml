@@ -1,9 +1,8 @@
-# SheRoute-style look for Safe Route Lahore (always light, even if the
-# phone or laptop is in dark mode, so the map and colours stay clear).
+# Dark look for Safe Route Lahore: dark plum, black and road grey only.
 [theme]
-base = "light"
-primaryColor = "#76385e"
-backgroundColor = "#f5f3f5"
-secondaryBackgroundColor = "#f8e3ee"
-textColor = "#2a1f2d"
+base = "dark"
+primaryColor = "#6b2f55"
+backgroundColor = "#1f1f23"
+secondaryBackgroundColor = "#2b2b30"
+textColor = "#ececf0"
 font = "sans serif"
