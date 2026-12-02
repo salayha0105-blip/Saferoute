@@ -68,16 +68,19 @@ def swap_places():
     st.session_state.from_sel, st.session_state.to_sel = st.session_state.to_sel, st.session_state.from_sel
 
 
-# The sidebar is a stack of clear cards: plan the walk first, then the safety tools.
+# The sidebar fits on one screen (no scrolling): the walk, contacts and check-in
+# are tabs you switch between, and the SOS card is always visible under them.
 with st.sidebar:
     sidebar_brand()
-    with st.container(key="card_plan"):
-        st.markdown('<div class="card-h">🧭 Plan your walk</div>', unsafe_allow_html=True)
+    walk_tab, contacts_tab, checkin_tab = st.tabs(["Walk", "Contacts", "Check-in"])
+    with walk_tab, st.container(key="card_plan"):
         start = st.selectbox("From", nodes, key="from_sel")
         goal = st.selectbox("To", nodes, key="to_sel")
         st.button("⇅ Swap", on_click=swap_places, use_container_width=True)
         slot_label = st.radio("Time of night", list(SLOT_NAMES), index=2, horizontal=True)
-        st.caption("Tip: you can also tap any dot on the map.")
+    sos_box = st.container(key="card_sos")      # filled in below, once we know the last location
+    st.markdown('<div class="side-foot"><b>Synthetic</b> data · CSC 241 prototype. '
+                'Real danger: call <b>15</b>.</div>', unsafe_allow_html=True)
 
 # Which end should the routes grow from? The one the user changed last.
 prev = st.session_state.get("prev_pair")
@@ -129,33 +132,24 @@ else:
 balanced_shape = routes["balanced"]["shape"]
 last_location = tuple(balanced_shape[len(balanced_shape) // 2]) if balanced_shape else tuple(pos[start])
 
-with st.sidebar:
-    with st.container(key="card_sos"):
-        st.markdown('<div class="card-h sos">Emergency</div>'
-                    '<div class="card-p">One tap alerts the police, rescue and your trusted contacts '
-                    'with your live location.</div>', unsafe_allow_html=True)
-        panic_button(last_location)
-        st.markdown('<div class="hotlines"><span><b>15</b> Police</span><span><b>1122</b> Rescue</span>'
-                    '<span><b>1043</b> Women\'s Helpline</span></div>', unsafe_allow_html=True)
-    with st.container(key="card_contacts"):
-        st.markdown('<div class="card-h">👥 Trusted contacts</div>', unsafe_allow_html=True)
-        contacts_text = st.text_input("Who should know where you are?", "Ammi, Best friend",
-                                      help="Separate names with commas.")
-        st.markdown('<div class="card-p">🔒 Only used on this screen. Never saved or uploaded.</div>',
-                    unsafe_allow_html=True)
-    st.session_state.contacts = [c.strip() for c in contacts_text.split(",") if c.strip()]
-    with st.container(key="card_checkin"):
-        st.markdown('<div class="card-h">🛡️ Walk check-in</div>'
-                    '<div class="card-p">If you leave your route, Hammy asks if you are okay. '
-                    'No answer: your contacts are alerted, then the PSCA Women Safety app.</div>',
-                    unsafe_allow_html=True)
-        battery = st.slider("Phone battery", 0, 100, 80, format="%d%%",
-                            help="Simulated. At 15% your location is shared automatically.")
-        fast = st.toggle("Fast demo (10 s instead of 60 s)", value=True)
-        if st.button("Test: I went off route", use_container_width=True):
-            start_checkin(fast)
-    st.markdown('<div class="side-foot">Prototype for CSC 241 using <b>synthetic</b> data. '
-                'In real danger, call <b>15</b> right away.</div>', unsafe_allow_html=True)
+with sos_box:
+    st.markdown('<div class="card-h sos">Emergency</div>', unsafe_allow_html=True)
+    panic_button(last_location)
+    st.markdown('<div class="hotlines"><span><b>15</b> Police</span><span><b>1122</b> Rescue</span>'
+                '<span><b>1043</b> Women\'s</span></div>', unsafe_allow_html=True)
+with contacts_tab, st.container(key="card_contacts"):
+    contacts_text = st.text_input("Who should know where you are?", "Ammi, Best friend",
+                                  help="Separate names with commas.")
+    st.markdown('<div class="card-p">🔒 Never saved or uploaded.</div>', unsafe_allow_html=True)
+st.session_state.contacts = [c.strip() for c in contacts_text.split(",") if c.strip()]
+with checkin_tab, st.container(key="card_checkin"):
+    st.markdown('<div class="card-p">Off route? Hammy asks if you\'re okay. No answer: your contacts, '
+                'then the PSCA Women Safety app, are alerted.</div>', unsafe_allow_html=True)
+    battery = st.slider("Phone battery", 0, 100, 80, format="%d%%",
+                        help="Simulated. At 15% your location is shared automatically.")
+    fast = st.toggle("Fast demo (10 s)", value=True)
+    if st.button("Test: I went off route", use_container_width=True):
+        start_checkin(fast)
 
 # Alerts live in one fixed, floating box, so showing or hiding one never
 # moves (or reloads) the map, and the page still fits on one screen.
@@ -181,8 +175,9 @@ map_data = {
     "message": "Pick two different places 🙂" if same_place else "",
 }
 
-# Two tabs: the map with Hammy beside it, and the route details on their own.
-map_tab, details_tab = st.tabs(["🗺️ Map & Hammy", "📋 Route details"])
+# Three tabs, so nothing needs scrolling: the map with Hammy, the route numbers,
+# and how the AI works.
+map_tab, details_tab, how_tab = st.tabs(["🗺️ Map & Hammy", "📋 Route details", "🧠 How it works"])
 
 with map_tab:
     summary_strip(routes, same_place, slot_label, st.session_state.contacts, battery,
@@ -222,7 +217,8 @@ with details_tab:
     for m in selected:
         st.markdown(f"**{ROUTE_STYLE[m][1]} {m.capitalize()}:** " + " → ".join(routes[m]["info"]["segments"]))
 
-    with st.expander("How does this work?", expanded=True):
+with how_tab:
+    with st.container(key="card_how"):
         st.markdown(
             "- A **decision tree** predicts each street's safety from lighting, open shops, "
             "cameras, guards, police, main road vs gali, distance to police and hospital and time of night.\n"

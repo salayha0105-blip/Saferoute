@@ -82,13 +82,20 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 @media (max-width: 640px) { .sky h1 { font-size: 1.4rem; } .sky .moon { font-size: 24px; right: 12px; } .sky .chip { display: none; } }
 
 /* ---------- serious, trustworthy safety UI ---------- */
-[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 1rem; }
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: .8rem; padding-bottom: .4rem; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem; }
+/* sidebar tabs: small pills that fit three across */
+[data-testid="stSidebar"] .stTabs [role="tablist"] { gap: 6px; }
+[data-testid="stSidebar"] .stTabs [role="tab"] { padding: 5px 0 !important; flex: 1; justify-content: center; }
+[data-testid="stSidebar"] .stTabs [role="tab"] p { font-size: .8rem !important; }
+[data-testid="stSidebar"] .stTabs [role="tabpanel"] { padding-top: .45rem; }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] { margin-bottom: 0; min-height: 0; }
 [data-testid="stSidebarHeader"] { display: none; }
 [data-testid="stSidebar"] { min-width: 330px !important; max-width: 330px !important; }
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] p { margin-bottom: 0; }
 [class*="st-key-card_"] .stElementContainer:has(.card-h) { margin-bottom: 2px; }
-.brand { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
-.brand .logo { width: 46px; height: 46px; border-radius: 14px; flex: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); }
+.brand { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.brand .logo { width: 40px; height: 40px; border-radius: 14px; flex: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); }
 .brand .name { font: 600 1.18rem "Poppins", sans-serif; color: var(--navy); line-height: 1.1; }
 .brand .tag { font-size: .76rem; color: var(--navy-soft); font-weight: 500; }
 
@@ -106,23 +113,23 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
   display: flex; align-items: center; gap: 8px; }
 .card-h.sos::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sos);
   box-shadow: 0 0 0 4px rgba(224, 43, 43, .18); }
-.st-key-panic { display: flex; justify-content: center; padding: 26px 0 24px; }
+.st-key-panic { display: flex; justify-content: center; padding: 16px 0 14px; }
 .st-key-panic > div, .st-key-panic .stButton { width: 100% !important; display: flex !important; justify-content: center; }
-.st-key-panic button { width: 150px !important; height: 150px !important; min-height: 150px; border-radius: 50% !important; margin: 0 auto !important; flex: none;
+.st-key-panic button { width: 124px !important; height: 124px !important; min-height: 124px; border-radius: 50% !important; margin: 0 auto !important; flex: none;
   background: radial-gradient(circle at 50% 40%, #f04848 0%, var(--sos) 70%) !important; border: none !important;
-  box-shadow: 0 0 0 12px rgba(224, 43, 43, .16), 0 0 0 24px rgba(224, 43, 43, .08), 0 10px 22px rgba(224, 43, 43, .35) !important;
+  box-shadow: 0 0 0 9px rgba(224, 43, 43, .16), 0 0 0 18px rgba(224, 43, 43, .08), 0 10px 22px rgba(224, 43, 43, .35) !important;
   animation: sosPulse 2.2s ease-in-out infinite; }
 .st-key-panic button:hover { background: #c81f1f !important; }
 .st-key-panic button p { font-weight: 500 !important; font-size: .78rem !important; color: #fff !important; line-height: 1.3; white-space: normal; padding: 0 14px; opacity: .92; }
-.st-key-panic button p::before { content: "SOS"; display: block; font-size: 2.4rem; font-weight: 700; letter-spacing: .04em; line-height: 1.05; opacity: 1; }
-@keyframes sosPulse { 50% { box-shadow: 0 0 0 16px rgba(224, 43, 43, .14), 0 0 0 32px rgba(224, 43, 43, .06), 0 10px 22px rgba(224, 43, 43, .35); } }
+.st-key-panic button p::before { content: "SOS"; display: block; font-size: 2rem; font-weight: 700; letter-spacing: .04em; line-height: 1.05; opacity: 1; }
+@keyframes sosPulse { 50% { box-shadow: 0 0 0 12px rgba(224, 43, 43, .14), 0 0 0 22px rgba(224, 43, 43, .06), 0 10px 22px rgba(224, 43, 43, .35); } }
 /* quick-call tiles */
 .hotlines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.hotlines span { background: var(--card2); border-radius: 12px; padding: 8px 4px; font-size: .72rem; color: var(--navy-soft);
+.hotlines span { background: var(--card2); border-radius: 10px; padding: 5px 4px; font-size: .72rem; color: var(--navy-soft);
   text-align: center; line-height: 1.25; }
 .hotlines b { display: block; color: #ff5a5a; font-size: 1rem; }
 .hotlines b::before { content: "📞 "; font-size: .8rem; }
-.side-foot { font-size: .74rem; color: var(--navy-soft); margin-top: 10px; line-height: 1.4; }
+.side-foot { font-size: .72rem; color: var(--navy-soft); margin-top: 0; line-height: 1.35; }
 
 /* alert cards: clean pop-ups, coloured icon circle */
 .alert { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border-radius: 16px; padding: 12px 16px;
