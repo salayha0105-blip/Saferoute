@@ -1,35 +1,3 @@
-"""
-Safe Route Lahore - Step 7: safety tools (ALL SIMULATED, for the demo)
-======================================================================
-
-Nothing here calls anyone, sends any SMS or contacts the police. Every
-"alert" is a pop-up on the screen that shows WHAT a real app would do.
-
-Three tools:
-  1. Panic button: shows the emergency numbers a real app would dial:
-       15   Police (Pakistan)
-       1122 Rescue / ambulance (Punjab)
-       1043 Punjab Women's Helpline
-     and "shares" the user's last known location with trusted contacts.
-
-  2. "Are you okay?" check-in, for when the user goes off her route:
-       step 1  Hammy asks "Are you okay?"     (she has 60 seconds to answer)
-       step 2  no answer -> alert her trusted contacts with her last location
-       step 3  still no answer -> alert the PSCA Women Safety app (Punjab
-               Safe Cities) with her last known location
-     We send it to the Women Safety app instead of regular police on purpose:
-     it is built for women's emergencies.
-
-  3. Low-battery warnings: a dead phone means the app can't help her, so:
-       30% or less -> gentle reminder to charge
-       15% or less -> automatically share her last location with trusted contacts
-
-HOW THE TIMER WORKS (for Dr. Sidra):
-  Streamlit normally re-runs the whole page on every click. The countdown is
-  inside an @st.fragment that re-runs ONLY ITSELF every second, so the map
-  doesn't reload while the clock ticks.
-"""
-
 import time
 
 import streamlit as st
@@ -42,7 +10,6 @@ EMERGENCY_NUMBERS = [
 
 
 def _contacts():
-    """The trusted contacts typed into the sidebar (demo only, never saved)."""
     return st.session_state.get("contacts") or ["Ammi", "Best friend"]
 
 
@@ -52,17 +19,12 @@ def _location_text(location):
 
 
 def alert_card(level, icon, title, body, foot=""):
-    """A calm, serious alert card. level: 'calm' (teal), 'caution' (amber) or 'urgent' (red).
-    Safety messages use this instead of the playful style, so they read as reliable."""
     foot_html = f'<div class="al-foot">{foot}</div>' if foot else ""
     st.markdown(f'<div class="alert {level}"><div class="al-icon">{icon}</div>'
                 f'<div class="al-text"><div class="al-title">{title}</div>'
                 f'<div class="al-body">{body}</div>{foot_html}</div></div>', unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------------------------
-# 1. Panic button
-# ---------------------------------------------------------------------------
 @st.dialog("Emergency alert", width="small")
 def _panic_dialog(location):
     alert_card("urgent", "🆘", "Help is being alerted",
@@ -78,25 +40,20 @@ def _panic_dialog(location):
 
 
 def panic_button(location):
-    # The big "SOS" word on the round button is added by CSS (theme.py); the label is the small line under it.
     if st.button("PANIC: get help now", type="primary", use_container_width=True, key="panic"):
         _panic_dialog(location)
 
 
-# ---------------------------------------------------------------------------
-# 2. "Are you okay?" check-in
-# ---------------------------------------------------------------------------
 def _reset_checkin():
     st.session_state.checkin = None
 
 
 @st.fragment(run_every=1)
 def checkin_panel(location):
-    """Shows the check-in conversation and its countdown. Re-runs every second."""
     state = st.session_state.get("checkin")
     if state is None:
         return
-    wait = state["wait"]                          # seconds to answer each step
+    wait = state["wait"]
     elapsed = time.time() - state["started"]
 
     if state.get("answered"):
@@ -127,7 +84,7 @@ def checkin_panel(location):
             state["answered"] = True
             st.rerun(scope="fragment")
         if c2.button("🆘 I need help", key="help", type="primary", use_container_width=True):
-            state["started"] -= 2 * wait              # jump straight to the last step
+            state["started"] -= 2 * wait
             st.rerun(scope="fragment")
     elif c1.button("End demo", key="end_checkin", use_container_width=True):
         _reset_checkin()
@@ -138,9 +95,6 @@ def start_checkin(fast):
     st.session_state.checkin = {"started": time.time(), "wait": 10 if fast else 60}
 
 
-# ---------------------------------------------------------------------------
-# 3. Low-battery warnings
-# ---------------------------------------------------------------------------
 def battery_warning(battery, location):
     if battery <= 15:
         alert_card("urgent", "🔋", f"Battery {battery}%: location shared",

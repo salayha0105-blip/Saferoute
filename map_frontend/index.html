@@ -1,23 +1,4 @@
 <!doctype html>
-<!--
-  Safe Route Lahore - the smooth map (a custom Streamlit component)
-  =================================================================
-  WHY THIS EXISTS:
-    The old map (folium + st_folium) was rebuilt from scratch on every change,
-    so the map flashed black and the route just "appeared". This page is
-    loaded ONCE and stays alive. When From / To / time changes, Streamlit
-    only sends it new data, and this page:
-      1. slides the start / destination pins to their new places,
-      2. glides the camera to the new area,
-      3. GROWS each route from the point you picked last
-         (picked From -> grows from the start; picked To -> grows from the destination).
-  EXTRA:
-    - Click any dot on the map to set it as your start or destination.
-    - "Walk me home": a little walker follows the safety-first route while
-      Hammy talks you through each street, then celebrates when you arrive.
-  It talks to Streamlit with the small official message protocol
-  (componentReady / render / setFrameHeight / setComponentValue).
--->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +12,6 @@
   .leaflet-control-zoom a { border-radius:12px !important; color:var(--ink); }
   .leaflet-control-zoom { border:none !important; box-shadow:0 4px 14px rgba(0,0,0,.12) !important; border-radius:12px !important; overflow:hidden; }
 
-  /* route chooser (top right) */
   #routes { position:absolute; top:12px; right:12px; z-index:500; background:var(--glass); backdrop-filter:blur(8px);
             border-radius:18px; padding:8px; box-shadow:0 6px 20px rgba(80,40,120,.15); display:flex; flex-direction:column; gap:6px; min-width:180px; }
   #routes .title { font-family:"Fredoka", sans-serif; font-weight:600; font-size:13px; color:var(--muted); padding:0 6px; }
@@ -43,13 +23,11 @@
   .pill.off { opacity:.45; background:transparent; }
   .pill.off .dot { background:transparent !important; border:2px solid #b9b0c8; }
 
-  /* little banner that says where the route grows from */
   #toast { position:absolute; top:12px; left:60px; z-index:500; background:var(--glass); backdrop-filter:blur(8px);
            border-radius:16px; padding:8px 14px; font-weight:700; font-size:14px; box-shadow:0 6px 20px rgba(80,40,120,.15);
            max-width:calc(100% - 320px); transition:opacity .4s, transform .4s; }
   #toast.hide { opacity:0; transform:translateY(-8px); pointer-events:none; }
 
-  /* pins */
   .pin { width:40px; height:40px; border-radius:50% 50% 50% 4px; transform:rotate(-45deg); display:flex; align-items:center; justify-content:center;
          box-shadow:0 6px 14px rgba(0,0,0,.25); border:3px solid #fff; }
   .pin span { transform:rotate(45deg); font-size:19px; }
@@ -58,11 +36,9 @@
   .drop { animation:drop .55s cubic-bezier(.2,1.6,.4,1); }
   @keyframes drop { from { transform:translateY(-40px) scale(.6); opacity:0 } to { transform:none; opacity:1 } }
 
-  /* the glowing tip of a growing route */
   .tip { width:16px; height:16px; border-radius:50%; background:#fff; border:4px solid currentColor;
          box-shadow:0 0 0 6px color-mix(in srgb, currentColor 30%, transparent), 0 0 18px currentColor; }
 
-  /* places you can click */
   .place-pop .leaflet-popup-content-wrapper { border-radius:16px; }
   .place-pop .leaflet-popup-content { margin:12px 14px; font-size:14px; }
   .place-pop b { font-family:"Fredoka", sans-serif; font-size:15px; }
@@ -70,7 +46,6 @@
   .place-pop button { border:none; border-radius:12px; padding:7px 10px; font:700 13px "Nunito", sans-serif; cursor:pointer; color:#fff; }
   .place-pop .from { background:#14b8a6; } .place-pop .to { background:#ff4f7b; }
 
-  /* Walk me home */
   #walk { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:500; border:none; cursor:pointer;
           font:600 15px "Poppins", "Fredoka", sans-serif; color:#fff; padding:11px 24px; border-radius:12px;
           background:#6b2f55; box-shadow:0 10px 22px rgba(0,0,0,.35); transition:transform .15s; }
@@ -104,21 +79,19 @@
 </div>
 <script src="leaflet.js"></script>
 <script>
-/* ---------------- tiny Streamlit bridge ---------------- */
+
 const ST = {
   send(type, extra) { window.parent.postMessage(Object.assign({isStreamlitMessage: true, type}, extra || {}), "*"); },
   ready() { this.send("streamlit:componentReady", {apiVersion: 1}); },
   height(h) { this.send("streamlit:setFrameHeight", {height: h}); },
   value(v) { this.send("streamlit:setComponentValue", {value: v, dataType: "json"}); },
 };
-// Talk to Hammy (another widget on the same page) without reloading anything.
 let hammy = null; try { hammy = new BroadcastChannel("saferoute-hammy"); } catch (_) {}
 const tellHammy = (text, mood) => { try { hammy && hammy.postMessage({text, mood: mood || "talk"}); } catch (_) {} };
 
-/* ---------------- state ---------------- */
 let map, data = null, lastSig = null, gen = 0;
 let startPin = null, goalPin = null, placesLayer = null, streetsLayer = null;
-const lines = {};          // mode -> {casing, line, full}
+const lines = {};
 const shown = loadShown();
 const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const easeOut = t => 1 - Math.pow(1 - t, 3);
@@ -129,9 +102,7 @@ function loadShown() {
 }
 function saveShown() { try { localStorage.setItem("saferoute-shown", JSON.stringify(shown)); } catch (_) {} }
 
-/* ---------------- set up the map once ---------------- */
 let areaBounds = null;
-// Fit the whole pilot area, leaving room on the right for the route panel.
 function lockView() {
   if (!map || !areaBounds) return;
   const narrow = window.innerWidth < 460;
@@ -140,21 +111,17 @@ function lockView() {
   map.setMaxBounds(map.getBounds().pad(0.05));
 }
 function init(d) {
-  // The map is LOCKED on the pilot area (Gulberg III), the only area we have data for:
-  // no zooming, no dragging, so it always looks the same when presenting.
   map = L.map("map", {zoomControl: false, attributionControl: true, zoomSnap: 0.05, fadeAnimation: true,
                       dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false,
                       boxZoom: false, keyboard: false})
          .setView(d.centre, 16);
   areaBounds = L.latLngBounds(d.streets.flat());
   lockView();
-  // Standard OpenStreetMap tiles: free, no API key (the same map the old folium version used).
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
-  // If the map pictures can't load (no internet), still draw our own streets.
-  map.createPane("streets").style.zIndex = 350;      // above the map pictures, below the routes
+  map.createPane("streets").style.zIndex = 350;
   streetsLayer = L.layerGroup();
   for (const s of d.streets) {
     L.polyline(s, {pane: "streets", color: "#ffffff", weight: 10, opacity: 1, interactive: false}).addTo(streetsLayer);
@@ -163,7 +130,6 @@ function init(d) {
   let errors = 0;
   tiles.on("tileerror", () => { if (++errors === 3) streetsLayer.addTo(map); });
 
-  // every junction is a clickable dot: "Start here" / "Go here"
   placesLayer = L.layerGroup().addTo(map);
   for (const p of d.places) {
     const m = L.circleMarker(p.pos, {radius: 6, color: "#7c5cff", weight: 2, fillColor: "#fff", fillOpacity: 1});
@@ -179,7 +145,6 @@ function init(d) {
     m.addTo(placesLayer);
   }
 
-  // route chooser pills
   const box = document.getElementById("routes");
   for (const r of d.routes) {
     const pill = document.createElement("div");
@@ -200,18 +165,15 @@ function applyShown() {
       if (!shown[mode] && map.hasLayer(layer)) map.removeLayer(layer);
     }
   }
-  // keep thin lines on top of thick ones, so every colour stays visible
   [...data.routes].sort((a, b) => b.width - a.width).forEach(r => lines[r.mode] && map.hasLayer(lines[r.mode].line) && lines[r.mode].line.bringToFront());
 }
 
-/* ---------------- helpers ---------------- */
 const metres = (a, b) => map.distance(a, b);
 function cumulative(pts) {
   const acc = [0];
   for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + metres(pts[i - 1], pts[i]));
   return acc;
 }
-// the part of a line from its beginning up to `d` metres along it
 function prefix(pts, acc, d) {
   if (d >= acc[acc.length - 1]) return pts.slice();
   let i = 1; while (acc[i] < d) i++;
@@ -238,18 +200,15 @@ function toast(html, ms) {
   clearTimeout(toast.timer); if (ms) toast.timer = setTimeout(() => t.classList.add("hide"), ms);
 }
 
-/* ---------------- a new From / To / time arrived ---------------- */
 function update(d) {
-  const my = ++gen;                                  // cancels older animations
+  const my = ++gen;
   stopWalk();
-  // pins: slide if they moved, drop in the first time
   if (!startPin) { startPin = L.marker(d.start.pos, {icon: pinIcon("start"), zIndexOffset: 1000}).addTo(map); }
   else slidePin(startPin, d.start.pos, 650);
   if (!goalPin) { goalPin = L.marker(d.goal.pos, {icon: pinIcon("goal"), zIndexOffset: 1000}).addTo(map); }
   else slidePin(goalPin, d.goal.pos, 650);
   startPin.bindTooltip("Start: " + d.start.name); goalPin.bindTooltip("Destination: " + d.goal.name);
 
-  // old routes fade away
   for (const [mode, l] of Object.entries(lines)) {
     for (const layer of [l.casing, l.line, l.tip]) if (layer) fadeOut(layer);
     delete lines[mode];
@@ -264,7 +223,6 @@ function update(d) {
   const origin = fromGoal ? d.goal.name : d.start.name;
   toast(`${fromGoal ? "🏠" : "🚶‍♀️"} Drawing from <b>${origin}</b>…`);
 
-  // the camera stays still (locked on the pilot area); the routes just grow
   setTimeout(() => { if (my === gen) grow(d, fromGoal, my); }, 250);
 }
 
@@ -276,7 +234,7 @@ function fadeOut(layer) {
 }
 
 function grow(d, fromGoal, my) {
-  const sorted = [...d.routes].sort((a, b) => b.width - a.width);   // widest first
+  const sorted = [...d.routes].sort((a, b) => b.width - a.width);
   const anims = [];
   for (const r of sorted) {
     const pts = fromGoal ? [...r.shape].reverse() : r.shape;
@@ -289,7 +247,6 @@ function grow(d, fromGoal, my) {
     lines[r.mode] = {casing, line, tip};
     anims.push({r, pts, acc, casing, line, tip});
   }
-  // applyShown adds the visible ones and puts the coloured lines above every white casing
   applyShown();
 
   const longest = Math.max(...anims.map(a => a.acc[a.acc.length - 1]));
@@ -316,7 +273,6 @@ function grow(d, fromGoal, my) {
   })(t0);
 }
 
-/* ---------------- Walk me home (the surprise) ---------------- */
 let walk = null;
 function stopWalk() {
   if (!walk) return;
@@ -333,7 +289,6 @@ function walkHome() {
     icon: L.divIcon({className: "", iconSize: [38, 38], iconAnchor: [19, 19], html: '<div class="walker">🚶‍♀️</div>'})}).addTo(map);
   walk = {marker, stopped: false};
   const me = walk;
-  // when to say each line: the distance along the route of each street's first junction
   const notes = data.walk_notes.map(n => {
     let best = 0, bestD = Infinity;
     pts.forEach((p, i) => { const dd = metres(p, n.pos); if (dd < bestD) { bestD = dd; best = i; } });
@@ -347,7 +302,7 @@ function walkHome() {
     const t = Math.min(1, (now - t0) / ms), d = t * total;
     const part = prefix(pts, acc, d), here = part[part.length - 1];
     marker.setLatLng(here);
-    if (now - lastStep > 260) {                     // little glowing footsteps behind her
+    if (now - lastStep > 260) {
       lastStep = now;
       const fs = L.marker(here, {interactive: false, icon: L.divIcon({className: "", iconSize: [6, 6], html: '<div class="footstep"></div>'})}).addTo(map);
       setTimeout(() => map.hasLayer(fs) && map.removeLayer(fs), 2400);
@@ -385,13 +340,10 @@ function confetti() {
   }
 }
 
-/* ---------------- Streamlit sends data here ---------------- */
-// Make the map exactly as tall as the space left on the screen, so the page
-// itself never needs to scroll. (Falls back to the height Python sent.)
 function fitHeight(fallback) {
   try {
     const fe = window.frameElement;
-    if (!fe || !fe.offsetParent) return fallback;            // tab hidden right now
+    if (!fe || !fe.offsetParent) return fallback;
     const top = fe.getBoundingClientRect().top;
     if (top <= 0) return fallback;
     return Math.round(Math.max(300, Math.min(1000, window.parent.innerHeight - top - 24)));
@@ -407,7 +359,7 @@ function resize(fallback) {
   if (map) { map.invalidateSize(); map.setMaxBounds(null); lockView(); }
 }
 try { window.parent.addEventListener("resize", () => resize(curH || 560)); } catch (_) {}
-setInterval(() => resize(curH || 560), 1000);                  // e.g. after switching tabs
+setInterval(() => resize(curH || 560), 1000);
 
 window.addEventListener("message", (e) => {
   if (!e.data || e.data.type !== "streamlit:render") return;
