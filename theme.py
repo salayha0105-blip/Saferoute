@@ -1,22 +1,10 @@
-"""
-Safe Route Lahore - colours, fonts and the sky banner
-=====================================================
-
-The look (SheRoute layout, Snaf's colours): dark plum, black and road grey
-only. Black top bar and sidebar, grey cards, dark plum buttons, the Poppins
-font. Red is used only for SOS / emergency parts.
-
-The top bar is black and the page is road grey, like the road in the S logo.
-The bar shows only the app name, big.
-"""
-
 import streamlit as st
 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* Dark look: dark plum + black + road grey only. Red only for SOS. */
+
 :root { --plum: #6b2f55; --plum-dark: #4e2140; --plum-tint: #3a2532; --bg: #1f1f23; --road: #2b2b2f; --card: #2b2b30; --card2: #35353b;
         --navy: #ececf0; --navy-soft: #a6a6ae; --line: #3a3a41; --sos: #e02b2b; --teal: #22a05a; --amber: #d98a00; }
 
@@ -24,16 +12,16 @@ html, body, .stApp, .stMarkdown, p, label, li, input, textarea, button { font-fa
 h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family: "Poppins", sans-serif !important; font-weight: 600 !important; }
 .stApp { background: var(--bg); }
 
-/* Nothing fades or goes grey while the app thinks. */
+
 [data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
 
-/* sidebar: a black phone-style panel */
+
 [data-testid="stSidebar"] { background: #141416; border-right: 1px solid var(--line); }
 [data-testid="stSidebar"] [data-testid="stHeading"] h1 { font-size: 1.4rem; }
 [data-testid="stSidebar"] .stSelectbox div[data-baseweb="select"] > div,
 [data-testid="stSidebar"] .stTextInput input { border-radius: 10px; border: 1px solid var(--line); background: var(--card2); }
 
-/* buttons: rounded rectangles, plum main action, outlined secondary */
+
 .stButton > button { border-radius: 12px; font-weight: 600; border: 1.5px solid var(--plum); color: var(--navy);
   background: var(--card2); transition: transform .12s, background .15s; }
 .stButton > button:hover { transform: translateY(-1px); background: var(--plum-tint); border-color: var(--plum); color: var(--navy); }
@@ -41,10 +29,10 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .stButton > button[kind="primary"]:hover { background: var(--plum-dark); color: #fff; }
 .stButton > button[kind="primary"] p { color: #fff; }
 
-/* toggles, sliders and radio dots in plum */
+
 [data-testid="stSlider"] [role="slider"] { background: var(--plum) !important; box-shadow: 0 0 0 4px rgba(118, 56, 94, .18) !important; }
 
-/* tabs as plum pills (like the SheRoute screen titles) */
+
 .stTabs [role="tablist"] { gap: 10px; border-bottom: none !important; box-shadow: none !important; }
 .stTabs [role="tab"] { background: var(--card); border-radius: 10px !important; padding: 7px 22px !important; height: auto !important;
   border: 1.5px solid var(--plum) !important; }
@@ -54,16 +42,16 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .stTabs [role="tab"]::after, .stTabs [role="tab"]::before { display: none !important; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none !important; }
 
-/* cards for alerts and tables */
+
 [data-testid="stAlert"], [data-testid="stDataFrame"], [data-testid="stExpander"] { border-radius: 14px; }
 [data-testid="stExpander"] { background: var(--card); border: 1px solid var(--line); }
-/* Everything fits on one screen: small top gap, no header bar, no page scroll. */
+
 .block-container { padding-top: 0.8rem !important; padding-bottom: 0 !important; }
 [data-testid="stHeader"] { display: none; }
 .stTabs [role="tabpanel"] { padding-top: 0.6rem; }
 [data-testid="stMainBlockContainer"] > div { gap: 0.6rem; }
 
-/* the top bar: black like the night road, with the sky at the chosen time */
+
 .sky { position: relative; overflow: hidden; border-radius: 18px; padding: 14px 24px; margin-bottom: 4px; color: #fff; background: #000;
        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
        box-shadow: 0 10px 26px rgba(0, 0, 0, .45); border: 1px solid var(--line); }
@@ -81,10 +69,10 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .sky.s11pm { background: linear-gradient(120deg, #18181a 0%, #000000 100%); }
 @media (max-width: 640px) { .sky h1 { font-size: 1.4rem; } .sky .moon { font-size: 24px; right: 12px; } .sky .chip { display: none; } }
 
-/* ---------- serious, trustworthy safety UI ---------- */
+
 [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: .8rem; padding-bottom: .4rem; }
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem; }
-/* sidebar tabs: small pills that fit three across */
+
 [data-testid="stSidebar"] .stTabs [role="tablist"] { gap: 6px; }
 [data-testid="stSidebar"] .stTabs [role="tab"] { padding: 3px 0 !important; flex: 1; justify-content: center; border-radius: 8px !important; }
 [data-testid="stSidebar"] .stTabs [role="tab"] p { font-size: .74rem !important; }
@@ -101,13 +89,13 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 
 [class*="st-key-card_"] { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 12px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, .25); gap: .55rem; }
-/* card titles are plum pills, like the SheRoute screen headers */
+
 .card-h { display: block; text-align: center; font: 500 .9rem "Poppins", sans-serif; color: #fff; background: var(--plum);
   border-radius: 8px; padding: 5px 10px; margin-bottom: 8px; }
 .card-p { font-size: .8rem; color: var(--navy-soft); line-height: 1.45; padding-bottom: 6px; }
 [class*="st-key-card_"] label p { font-weight: 600 !important; color: var(--navy) !important; font-size: .84rem !important; }
 
-/* Emergency card: the big red SOS button with rings */
+
 .st-key-card_sos { border: 1px solid #5a2a2a; background: var(--card); }
 .card-h.sos { background: none; color: var(--navy); text-align: left; padding: 0; font-weight: 600; font-size: 1rem;
   display: flex; align-items: center; gap: 8px; }
@@ -123,7 +111,7 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .st-key-panic button p { font-weight: 500 !important; font-size: .78rem !important; color: #fff !important; line-height: 1.3; white-space: normal; padding: 0 14px; opacity: .92; }
 .st-key-panic button p::before { content: "SOS"; display: block; font-size: 2rem; font-weight: 700; letter-spacing: .04em; line-height: 1.05; opacity: 1; }
 @keyframes sosPulse { 50% { box-shadow: 0 0 0 12px rgba(224, 43, 43, .14), 0 0 0 22px rgba(224, 43, 43, .06), 0 10px 22px rgba(224, 43, 43, .35); } }
-/* quick-call tiles */
+
 .hotlines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .hotlines span { background: var(--card2); border-radius: 10px; padding: 5px 4px; font-size: .72rem; color: var(--navy-soft);
   text-align: center; line-height: 1.25; }
@@ -131,7 +119,7 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .hotlines b::before { content: "📞 "; font-size: .8rem; }
 .side-foot { font-size: .72rem; color: var(--navy-soft); margin-top: 0; line-height: 1.35; }
 
-/* alert cards: clean pop-ups, coloured icon circle */
+
 .alert { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border-radius: 16px; padding: 12px 16px;
   border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); margin-bottom: 4px; }
 .alert .al-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -157,7 +145,7 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 [data-testid="stDialog"] [role="dialog"] { border-radius: 20px; background: var(--card); }
 [data-testid="stDataFrame"] { border: 1px solid var(--line); }
 
-/* route summary strip above the map */
+
 .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 2px; }
 .stat { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
   padding: 9px 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, .25); min-width: 0; }
@@ -169,7 +157,7 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .stat > div:last-child { min-width: 0; }
 @media (max-width: 900px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---------- right column: info tabs on top, Hammy below ---------- */
+
 .block-container { padding-top: 1rem !important; padding-left: 1.5rem !important; padding-right: 1.5rem !important; max-width: none !important; }
 .st-key-info_box { height: 262px !important; max-height: 262px !important; flex: 0 0 262px !important; overflow: hidden; }
 .st-key-info_box .stTabs [role="tablist"] { gap: 6px; }
@@ -195,14 +183,14 @@ ul.how { margin: 0; padding: 12px 14px 12px 28px; background: var(--card); borde
   font-size: .8rem; line-height: 1.45; color: var(--navy-soft); }
 ul.how li { margin-bottom: 6px; } ul.how b { color: var(--navy); font-weight: 600; }
 
-/* plan card: From and To closer together */
+
 .st-key-card_plan { gap: .3rem !important; padding-top: 10px !important; }
 .st-key-card_plan [data-testid="stWidgetLabel"] p { font-size: .76rem !important; }
 .st-key-card_plan .stButton button { min-height: 32px; padding: 2px 10px; }
 .st-key-card_plan [data-testid="stSlider"] { padding-bottom: 4px; }
-/* SOS: the tiny line under the button */
+
 .sos-small { font-size: .6rem; line-height: 1.3; color: var(--navy-soft); text-align: center; margin-top: 6px; }
-/* right-column info tabs */
+
 .info { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
 .info .big { font: 600 1.05rem "Poppins", sans-serif; color: var(--navy); }
 .info .sub { font-size: .72rem; color: var(--navy-soft); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -225,7 +213,6 @@ def apply_theme():
 
 
 def _icon_uri():
-    """The app icon (an "S" drawn as a road on dark plum) as an inline image."""
     import base64
     import os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.svg")
@@ -239,7 +226,6 @@ def sidebar_brand():
 
 
 def summary_strip(routes, same_place, slot_label, contacts, battery, worst=None):
-    """Four small cards above the map: the key facts about tonight's walk."""
     if same_place:
         cards = [("🧭", "#efeaff", "Plan your walk", "Pick two places", "From and To are the same")]
     else:

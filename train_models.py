@@ -1,31 +1,9 @@
-"""
-Step 2: train and compare the safety models (course Week XII)
-
-The models look at a street's features (lighting, shops, cameras, police,
-guards, main road vs gali, distance to police/hospital, time...) and guess
-its label: less safe / moderate / safer. We compare THREE methods:
-
-  1. Rule-based baseline  - a few if/else rules written by hand, no learning.
-                            An AI method must beat this to be worth using.
-  2. Decision tree        - learns its own if/else questions from the data.
-  3. Naive Bayes          - probabilistic: uses Bayes' rule for P(label | features).
-
-FAIR TESTING: GroupKFold, grouped by street.
-  If street MM2 is in the test set, NONE of MM2's rows are in training.
-  So each model is tested on streets it has never seen. A random split
-  would leak the same street (other nights) into training and look too good.
-
-Run:      python train_models.py
-Creates:  results/metrics.json, results/*.png, models/decision_tree.joblib,
-          segment_risk.csv (risk + fuzzy safety for every street and time, used by the app)
-"""
-
 import json
 import os
 
 import joblib
 import matplotlib
-matplotlib.use("Agg")                 # save charts to files, no screen needed
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -41,8 +19,6 @@ LABELS = ["less safe", "moderate", "safer"]
 SEED = 42
 SLOT_TO_HOUR = {"6pm": 18, "9pm": 21, "11pm": 23}
 
-# The columns the models may see. NOT the ratings or the label:
-# those ARE the answer, so using them would be cheating ("leakage").
 FEATURES = [
     "hour", "weekend_yn",
     "footpath_yn", "safe_city_camera_yn", "private_cctv_count",
@@ -54,32 +30,23 @@ FEATURES = [
 
 def load_data():
     data = pd.read_csv(DATA_FILE)
-    data["hour"] = data["slot"].map(SLOT_TO_HOUR)     # models need numbers, not "9pm"
+    data["hour"] = data["slot"].map(SLOT_TO_HOUR)
     return data
 
 
 def make_tree(depth):
-    # min_samples_leaf=10: every leaf needs 10+ rows, so the tree can't memorise single rows
     return DecisionTreeClassifier(max_depth=depth, min_samples_leaf=10, random_state=SEED)
 
 
-# ---------------------------------------------------------------------------
-# Method 1: rule-based baseline (no learning)
-# ---------------------------------------------------------------------------
 def rule_based_baseline(row):
     if row["lighting_0to2"] == 0 or (row["isolated_spot_yn"] == 1 and row["shops_open"] == 0):
-        return "less safe"                    # dark, or a hidden corner with nothing open
+        return "less safe"
     if row["lighting_0to2"] == 2 and row["shops_open"] >= 3:
-        return "safer"                        # bright and several shops open
+        return "safer"
     return "moderate"
 
 
-# ---------------------------------------------------------------------------
-# Choosing the tree's depth
-# ---------------------------------------------------------------------------
 def choose_tree_depth(X, y, groups):
-    """Too deep = memorises the data (overfitting). Too shallow = too simple
-    (underfitting). Try depths 2-8 and keep the best by cross-validation."""
     scores = {}
     best_depth, best_f1 = None, -1
     for depth in range(2, 9):
@@ -88,14 +55,11 @@ def choose_tree_depth(X, y, groups):
             tree = make_tree(depth).fit(X.iloc[train], y.iloc[train])
             f1s.append(f1_score(y.iloc[test], tree.predict(X.iloc[test]), average="macro"))
         scores[depth] = round(float(np.mean(f1s)), 3)
-        if scores[depth] > best_f1 + 0.005:   # only go deeper if it clearly helps
+        if scores[depth] > best_f1 + 0.005:
             best_depth, best_f1 = depth, scores[depth]
     return best_depth, scores
 
 
-# ---------------------------------------------------------------------------
-# Cross-validation: every row is predicted once, by models that never saw its street
-# ---------------------------------------------------------------------------
 def cross_validate(X, y, groups, depth):
     predictions = {
         "Rule-based baseline": pd.Series(index=X.index, dtype=object),
@@ -111,10 +75,6 @@ def cross_validate(X, y, groups, depth):
 
 
 def score(y, pred):
-    """accuracy      = share of rows labelled correctly
-    macro_f1         = F1 averaged over the 3 labels, so the small 'moderate' class counts equally
-    less_safe_recall = of all truly less-safe rows, how many we caught (matters most!)
-    less_safe_called_safer = the worst mistake for our users"""
     cm = confusion_matrix(y, pred, labels=LABELS)
     return {
         "accuracy": round(accuracy_score(y, pred), 3),
@@ -124,9 +84,6 @@ def score(y, pred):
     }
 
 
-# ---------------------------------------------------------------------------
-# Charts
-# ---------------------------------------------------------------------------
 def save_confusion_matrices(y, predictions):
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
     for ax, (name, pred) in zip(axes, predictions.items()):
@@ -163,13 +120,7 @@ def save_tree_pictures(tree):
     return importance.sort_values(ascending=False).round(3).to_dict()
 
 
-# ---------------------------------------------------------------------------
-# Risk table for the route planner
-# ---------------------------------------------------------------------------
 def make_segment_risk_table(tree, data):
-    """For each street and time slot, average the tree's probabilities over
-    the 10 nights. risk = P(less safe) + 0.5 * P(moderate), from 0 to 1.
-    Then fuzzy logic turns risk + lighting into the safety score."""
     proba = pd.DataFrame(tree.predict_proba(data[FEATURES]), columns=tree.classes_)
     proba["segment_id"] = data["segment_id"]
     proba["slot"] = data["slot"]
@@ -197,7 +148,6 @@ def main():
     print("\nCross-validated results (tested on unseen streets):")
     print(pd.DataFrame(metrics["models"]).T.to_string())
 
-    # The final tree is trained on ALL the data, for the app.
     final_tree = make_tree(depth).fit(X, y)
     joblib.dump({"model": final_tree, "features": FEATURES}, "models/decision_tree.joblib")
     metrics["feature_importance"] = save_tree_pictures(final_tree)
