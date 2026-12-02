@@ -434,11 +434,11 @@ HTML = r"""
   body { margin:0; background:transparent; color:var(--ink); }
   .wrap { display:flex; flex-direction:column; gap:10px; }
   #stage { width:100%; height:260px; flex:none; overflow:hidden; position:relative; border-radius:26px;
-           background: radial-gradient(circle at 50% 42%, #3a3a41 0%, #2b2b30 45%, #1f1f23 100%); border:1px solid #3a3a41; }
+           background: radial-gradient(circle at 50% 42%, #fff4fb 0%, #ffe3ef 38%, #eadfff 72%, rgba(234,223,255,0) 100%); }
   #stage canvas { display:block; }
   #name { position:absolute; top:12px; left:14px; font:600 14px "Poppins", sans-serif; color:var(--accent);
           background:#141416; border-radius:10px; padding:3px 12px; box-shadow:0 4px 12px rgba(0,0,0,.35); }
-  #status { position:absolute; bottom:10px; left:0; right:0; text-align:center; font:600 13px "Poppins", sans-serif; color:var(--muted); }
+  #status { display:none; position:absolute; bottom:10px; left:0; right:0; text-align:center; font:600 13px "Poppins", sans-serif; color:var(--muted); }
   #bubble { position:absolute; top:12px; right:10px; max-width:40%; background:#35353b; color:var(--ink); border-radius:18px 18px 4px 18px; padding:7px 11px;
             font-size:12px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.35); opacity:0; transform:translateY(6px) scale(.95);
             transition:opacity .25s, transform .25s; pointer-events:none; }
@@ -465,7 +465,7 @@ HTML = r"""
 </style></head>
 <body>
 <div class="wrap">
-  <div id="stage"><div id="name">Hammy</div><div id="bubble"></div><div id="status">tap me!</div></div>
+  <div id="stage"><div id="bubble"></div><div id="status"></div></div>
   <div class="chat">
     <div id="log"></div>
     <div class="row">
