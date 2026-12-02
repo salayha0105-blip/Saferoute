@@ -29,7 +29,7 @@ from routing import MODES, a_star, attach_risk, describe_route
 from hammy_widget import hammy_widget
 from map_component import route_line, safer_map, street_name, walk_notes
 from safety_tools import battery_warning, checkin_panel, panic_button, start_checkin
-from theme import apply_theme, sidebar_brand, sky_banner, summary_strip
+from theme import apply_theme, sidebar_brand, summary_strip
 
 ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.png")   # "S" drawn as a road
 st.set_page_config(page_title="Safe Route Lahore", page_icon=ICON, layout="wide")
@@ -92,7 +92,6 @@ st.session_state.prev_pair = (start, goal)
 grow_from = st.session_state.get("grow_from", "start")
 
 segment_risk = load_risk()
-sky_banner(slot_label)
 
 
 # ---------------- compute every route ----------------
@@ -175,58 +174,52 @@ map_data = {
     "message": "Pick two different places 🙂" if same_place else "",
 }
 
-# Three tabs, so nothing needs scrolling: the map with Hammy, the route numbers,
-# and how the AI works.
-map_tab, details_tab, how_tab = st.tabs(["🗺️ Map & Hammy", "📋 Route details", "🧠 How it works"])
+# Layout (no scrolling): the map fills the middle column. The right column has
+# tabs on top (overview, route numbers, how the AI works) and Hammy below them.
+middle, right = st.columns([1.75, 1], gap="medium")
+with middle:
+    safer_map(map_data, height=560)   # the map stretches itself to fit the screen
 
-with map_tab:
+with right:
+    with st.container(key="info_box"):
+        overview_tab, details_tab, how_tab = st.tabs(["Overview", "Routes", "How it works"])
+    hammy_widget()
+
+with overview_tab:
     summary_strip(routes, same_place, slot_label, st.session_state.contacts, battery,
                   worst=(street_name(routes["safety-first"]["info"]["worst_segment"][0]),
                          routes["safety-first"]["info"]["worst_segment"][2]) if not same_place else None)
-    left, right = st.columns([3, 2])
-    with left:
-        safer_map(map_data, height=560)   # the map stretches itself to fit the screen
-    with right:
-        hammy_widget()
 
 # ---------------- route details ----------------
 with details_tab:
-    st.subheader(f"Routes at {slot_label}")
     if same_place:
         st.info("Pick two different places.")
     selected = list(ROUTE_STYLE)
-    fastest = routes["fastest"]["info"]
-    table = pd.DataFrame([{
-        "Route": f"{ROUTE_STYLE[m][1]} {m.capitalize()}",
-        "Distance (m)": routes[m]["info"]["length_m"],
-        "Extra vs fastest": f"+{routes[m]['info']['length_m'] - fastest['length_m']} m",
-        "Safety (0-1)": f"{routes[m]['info']['avg_safety']:.2f}",
-        "Range": routes[m]["info"]["band"],
-    } for m in selected])
-    st.dataframe(table, hide_index=True, use_container_width=True)
+    rows = "".join(f"<tr><td>{ROUTE_STYLE[m][1]} {m.capitalize()}</td><td>{routes[m]['info']['length_m']} m</td>"
+                   f"<td>{routes[m]['info']['avg_safety']:.2f}</td><td>{routes[m]['info']['band']}</td></tr>"
+                   for m in selected)
+    st.markdown(f'<table class="rt"><tr><th>Route</th><th>Length</th><th>Safety</th><th>Range</th></tr>{rows}</table>',
+                unsafe_allow_html=True)
 
     # Two options can pick the SAME route. That is expected, not a bug: if the
     # balanced route already avoids the less-safe streets, a bigger safety
     # weight has no safer detour left to choose (true for about 94% of pairs at 11 PM).
+    notes_html = []
     for i, m in enumerate(selected):
         for earlier in selected[:i]:
             if routes[m]["path"] == routes[earlier]["path"]:
-                st.info(f"{m.capitalize()} picks the same route as {earlier.capitalize()} here: "
-                        "there is no safer detour nearby.")
+                notes_html.append(f"{m.capitalize()} = {earlier.capitalize()} here (no safer detour nearby).")
                 break
-    for m in selected:
-        st.markdown(f"**{ROUTE_STYLE[m][1]} {m.capitalize()}:** " + " → ".join(routes[m]["info"]["segments"]))
+    paths = "".join(f"<div>{ROUTE_STYLE[m][1]} <b>{m.capitalize()}:</b> {' → '.join(routes[m]['info']['segments'])}</div>"
+                    for m in selected)
+    st.markdown(f'<div class="small-note">{"<br>".join(notes_html)}</div><div class="paths">{paths}</div>',
+                unsafe_allow_html=True)
 
 with how_tab:
-    with st.container(key="card_how"):
-        st.markdown(
-            "- A **decision tree** predicts each street's safety from lighting, open shops, "
-            "cameras, guards, police, main road vs gali, distance to police and hospital and time of night.\n"
-            "- **Fuzzy logic** blends that prediction with the street's lighting into one safety score (0-1), "
-            "shown as a range: **0.70-1.00 Safer**, **0.50-0.70 Be careful**, **0.30-0.50 Risky**, **0-0.30 Avoid**.\n"
-            "- **A\\* search** finds the cheapest route, where "
-            "cost = length × (1 + weight × (1 − safety)). Weight: fastest 0, balanced 3, safety-first 10. "
-            "A higher weight makes less-safe streets 'feel' longer, so the search goes around them.\n"
-            "- ⚠️ The safety data is **synthetic** (generated by documented rules), approved for this "
-            "course prototype. Do not use it for real travel decisions."
-        )
+    st.markdown(
+        '<ul class="how">'
+        "<li><b>Decision tree</b> predicts each street's safety from lighting, shops, cameras, police and more.</li>"
+        "<li><b>Fuzzy logic</b> turns it into <b>Safer</b>, Be careful, Risky or Avoid.</li>"
+        "<li><b>A* search</b> finds the route; less-safe streets count as longer.</li>"
+        "<li>⚠️ Data is <b>synthetic</b> (course prototype).</li></ul>",
+        unsafe_allow_html=True)
