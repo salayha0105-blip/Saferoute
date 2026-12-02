@@ -13,4 +13,4 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-To rebuild the data and the decision tree: `python generate_data.py`, then `python train_models.py`.
+To rebuild the data, the decision tree and the route results: `python train.py`.
