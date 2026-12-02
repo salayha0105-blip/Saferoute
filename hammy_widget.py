@@ -39,7 +39,7 @@ import streamlit.components.v1 as components
 
 from hammy import FALLBACK, INTENTS
 
-GREETING = "Salam apa! I'm Hammy, your little brother for the walk. Talk to me or type, I'm listening!"
+GREETING = "Hi apa! I am here to accompany you like a lil brother."
 
 HTML = r"""
 <!doctype html>
@@ -53,7 +53,7 @@ HTML = r"""
   #stage { width:100%; height:260px; flex:none; overflow:hidden; position:relative; border-radius:26px;
            background: radial-gradient(circle at 50% 42%, #3a3a41 0%, #2b2b30 45%, #1f1f23 100%); border:1px solid #3a3a41; }
   #stage canvas { display:block; }
-  #name { position:absolute; top:12px; left:14px; font:600 18px "Poppins", sans-serif; color:var(--accent);
+  #name { position:absolute; top:12px; left:14px; font:600 14px "Poppins", sans-serif; color:var(--accent);
           background:#141416; border-radius:10px; padding:3px 12px; box-shadow:0 4px 12px rgba(0,0,0,.35); }
   #status { position:absolute; bottom:10px; left:0; right:0; text-align:center; font:600 13px "Poppins", sans-serif; color:var(--muted); }
   #bubble { position:absolute; top:12px; right:10px; max-width:40%; background:#35353b; color:var(--ink); border-radius:18px 18px 4px 18px; padding:7px 11px;
@@ -63,7 +63,7 @@ HTML = r"""
   .chat { background:var(--card); border-radius:22px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,.3); border:1px solid #3a3a41;
           flex:1; display:flex; flex-direction:column; min-width:0; }
   #log { flex:none; overflow-y:auto; height:120px; padding:4px; scroll-behavior:smooth; }
-  .msg { padding:8px 12px; border-radius:16px; margin:5px 0; max-width:90%; line-height:1.4; font-size:14px; animation:in .25s ease-out; }
+  .msg { padding:8px 12px; border-radius:16px; margin:5px 0; max-width:90%; line-height:1.4; font-size:12.5px; animation:in .25s ease-out; }
   @keyframes in { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:none } }
   .him { background:var(--him); border-bottom-left-radius:4px; }
   .me { background:var(--me); margin-left:auto; border-bottom-right-radius:4px; }
@@ -78,11 +78,11 @@ HTML = r"""
   button.mic.on { animation:pulse 1s infinite; }
   @keyframes pulse { 50% { box-shadow:0 0 0 8px rgba(107,47,85,.4) } }
   button.ghost { background:#35353b; color:var(--ink); font-size:15px; }
-  .note { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .note { font-size:11px; color:var(--muted); margin-top:6px; } .note:empty { display:none; }
 </style></head>
 <body>
 <div class="wrap">
-  <div id="stage"><div id="name">Hammy 🐹</div><div id="bubble"></div><div id="status">tap me!</div></div>
+  <div id="stage"><div id="name">Hammy</div><div id="bubble"></div><div id="status">tap me!</div></div>
   <div class="chat">
     <div id="log"></div>
     <div class="row">
@@ -91,7 +91,7 @@ HTML = r"""
       <button id="mic" class="mic" title="Hold to talk">🎤</button>
       <button id="mute" class="ghost" title="Voice on/off">🔊</button>
     </div>
-    <div class="note" id="note">Hold 🎤 and speak (Chrome / Edge). Hammy answers out loud.</div>
+    <div class="note" id="note"></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
