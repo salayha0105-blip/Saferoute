@@ -1,35 +1,4 @@
-"""
-Step 4: fuzzy logic safety score (course Week XI)
-
-Turns the decision tree's RISK and the street's LIGHTING into one safety
-score from 0 to 1, then shows it as a range:
-
-      0.70 - 1.00   Safer        (never "safe": no street is guaranteed safe)
-      0.50 - 0.70   Be careful
-      0.30 - 0.50   Risky
-      0.00 - 0.30   Avoid
-
-THE 3 FUZZY STEPS (Sugeno style):
-  1. FUZZIFY: each input belongs PARTLY to several words.
-       risk 0.6 is 0.71 "medium" AND 0.29 "high" at the same time.
-  2. RULES: 6 rules like "IF risk is medium AND it is dark THEN safety 0.40".
-     Fuzzy AND = the smaller of the two memberships (min).
-  3. DEFUZZIFY: weighted average of the rule outputs, weighted by how
-     strongly each rule fired. That gives one crisp number.
-  The 4 ranges are only the last step, for display.
-
-WHY FUZZY (and not a hard cut-off like "risk > 0.5 = risky"):
-  With a hard cut-off, 0.49 is fine and 0.51 is risky. Fuzzy rules change
-  smoothly, and lighting can soften or sharpen the risk ("medium risk but well lit").
-
-Written by hand (no fuzzy library) so every step is visible.
-"""
-
-# ---------------------------------------------------------------------------
-# Membership shapes: how much (0 to 1) a value belongs to a word
-# ---------------------------------------------------------------------------
 def falling(x, full, zero):
-    """1 up to `full`, then a straight line down to 0 at `zero`. (for 'low', 'dark')"""
     if x <= full:
         return 1.0
     if x >= zero:
@@ -38,7 +7,6 @@ def falling(x, full, zero):
 
 
 def rising(x, zero, full):
-    """0 up to `zero`, then a straight line up to 1 at `full`. (for 'high', 'bright')"""
     if x <= zero:
         return 0.0
     if x >= full:
@@ -47,7 +15,6 @@ def rising(x, zero, full):
 
 
 def triangle(x, left, peak, right):
-    """0 outside [left, right], 1 at the peak. (for 'medium')"""
     if x <= left or x >= right:
         return 0.0
     if x <= peak:
@@ -55,11 +22,7 @@ def triangle(x, left, peak, right):
     return (right - x) / (right - peak)
 
 
-# ---------------------------------------------------------------------------
-# Step 1: fuzzify
-# ---------------------------------------------------------------------------
 def fuzzify(risk, lighting):
-    """risk is 0-1 (from the decision tree), lighting is 0-2 (dark to bright)."""
     return {
         "risk_low": falling(risk, 0.15, 0.5),
         "risk_medium": triangle(risk, 0.15, 0.5, 0.85),
@@ -69,9 +32,6 @@ def fuzzify(risk, lighting):
     }
 
 
-# ---------------------------------------------------------------------------
-# Step 2: rules   (IF risk word AND light word THEN safety)
-# ---------------------------------------------------------------------------
 RULES = [
     ("risk_low", "bright", 0.90),
     ("risk_low", "dark", 0.70),
@@ -82,15 +42,12 @@ RULES = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Step 3: fire the rules and defuzzify
-# ---------------------------------------------------------------------------
 def safety_score(risk, lighting):
     m = fuzzify(risk, lighting)
-    top = 0.0       # sum of (rule strength x rule output)
-    bottom = 0.0    # sum of rule strengths
+    top = 0.0
+    bottom = 0.0
     for risk_word, light_word, output in RULES:
-        strength = min(m[risk_word], m[light_word])     # fuzzy AND
+        strength = min(m[risk_word], m[light_word])
         top += strength * output
         bottom += strength
     if bottom == 0:
@@ -98,9 +55,6 @@ def safety_score(risk, lighting):
     return top / bottom
 
 
-# ---------------------------------------------------------------------------
-# Step 4: score -> range name
-# ---------------------------------------------------------------------------
 def safety_band(score):
     if score >= 0.70:
         return "Safer"
@@ -112,9 +66,6 @@ def safety_band(score):
 
 
 def night_phrase(band_at):
-    """A few words about how one street changes over the evening.
-    band_at example: {"6pm": "Safer", "9pm": "Safer", "11pm": "Risky"}
-    -> "Safer before 11 PM, risky after" """
     b6, b9, b11 = band_at["6pm"], band_at["9pm"], band_at["11pm"]
     if b6 == b9 == b11:
         return f"{b6} all evening"
@@ -126,8 +77,6 @@ def night_phrase(band_at):
 
 
 def label_all_segments(segment_risk):
-    """Add the fuzzy safety score, its range and a night phrase to every row
-    of the table made by train_models.py."""
     table = segment_risk.copy()
     table["safety_0to1"] = [round(safety_score(risk, light), 3)
                             for risk, light in zip(table["risk"], table["lighting_0to2"])]

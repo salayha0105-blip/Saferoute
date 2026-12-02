@@ -1,36 +1,5 @@
-"""
-Step 8: Hammy 🐹, the little-brother companion (rule-based agent)
-
-WHAT HAMMY IS:
-  A friendly "little brother" who keeps you company on your walk. He
-  comforts you AND gives you something useful to do, in English or
-  Roman Urdu.
-
-HOW HE WORKS (scripted / rule-based, so every answer can be explained):
-  1. Lower-case the message.
-  2. Look for KEYWORDS that reveal what she needs (an "intent"):
-        "scared", "dar", "darr", "followed", "peecha"... -> scared / followed
-        "battery", "charge"...                           -> battery
-  3. The first intent that matches picks a reply (a few variants each,
-     so Hammy doesn't sound like a robot).
-  4. If nothing matches, Hammy gives a gentle general reply.
-  This is a simple RULE-BASED (knowledge-based) agent: IF the message
-  contains these words THEN answer with this kind of reply.
-
-THE CHAT IN THE APP:
-  hammy_widget.py sends INTENTS to the browser, and a small JavaScript copy
-  of detect_intent() picks the reply there (so the map never reloads).
-
-FUTURE WORK:
-  A real language model could let Hammy chat about anything. We left it out:
-  it needs an API key, costs money per message, and is harder to check for safety.
-"""
-
 import random
 
-# Each intent: (keywords to look for, list of possible replies).
-# ORDER MATTERS: urgent intents come first, so "I'm scared someone is
-# following me" is treated as FOLLOWED, not just "scared".
 INTENTS = [
     ("followed", ["follow", "peecha", "peechay", "pichay", "someone behind", "stalk", "chasing"], [
         "Okay, stay calm, I'm right here. 💙 Walk towards the nearest **open shop or a main road** "
@@ -91,7 +60,6 @@ FALLBACK = [
 
 
 def detect_intent(message):
-    """Return the name of the first intent whose keyword is in the message, or None."""
     text = message.lower()
     for mark in "!,.?":
         text = text.replace(mark, " ")
@@ -99,7 +67,7 @@ def detect_intent(message):
     for name, keywords, _ in INTENTS:
         for word in keywords:
             if len(word) <= 3:
-                found = f" {word} " in text    # short words must be whole words ("hi" is not in "this")
+                found = f" {word} " in text
             else:
                 found = word in text
             if found:
@@ -108,7 +76,6 @@ def detect_intent(message):
 
 
 def reply(message):
-    """Hammy's scripted answer to one message."""
     intent = detect_intent(message)
     for name, _, answers in INTENTS:
         if name == intent:
