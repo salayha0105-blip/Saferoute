@@ -1,6 +1,5 @@
 """
-Safe Route Lahore - Step 8: Hammy 🐹, the little-brother companion
-=================================================================
+Step 8: Hammy 🐹, the little-brother companion (rule-based agent)
 
 WHAT HAMMY IS:
   A friendly "little brother" who keeps you company on your walk. He
@@ -18,11 +17,13 @@ HOW HE WORKS (scripted / rule-based, so every answer can be explained):
   This is a simple RULE-BASED (knowledge-based) agent: IF the message
   contains these words THEN answer with this kind of reply.
 
-FUTURE WORK (the AI switch):
-  ai_reply() below is where a real language model (e.g. the Claude API)
-  would plug in, so Hammy could chat about anything. It is switched OFF
-  for the course demo: it would need an API key, costs money per message,
-  and its answers are harder to check for safety.
+THE CHAT IN THE APP:
+  hammy_widget.py sends INTENTS to the browser, and a small JavaScript copy
+  of detect_intent() picks the reply there (so the map never reloads).
+
+FUTURE WORK:
+  A real language model could let Hammy chat about anything. We left it out:
+  it needs an API key, costs money per message, and is harder to check for safety.
 """
 
 import random
@@ -90,13 +91,18 @@ FALLBACK = [
 
 
 def detect_intent(message):
-    """Return the name of the first intent whose keywords appear in the message."""
-    text = f" {message.lower()} "
+    """Return the name of the first intent whose keyword is in the message, or None."""
+    text = message.lower()
+    for mark in "!,.?":
+        text = text.replace(mark, " ")
+    text = f" {text} "
     for name, keywords, _ in INTENTS:
         for word in keywords:
-            # short words like "hi" must be whole words, so "this" doesn't count as "hi"
-            if (len(word) <= 3 and f" {word} " in text.replace("!", " ").replace(",", " ")) \
-                    or (len(word) > 3 and word in text):
+            if len(word) <= 3:
+                found = f" {word} " in text    # short words must be whole words ("hi" is not in "this")
+            else:
+                found = word in text
+            if found:
                 return name
     return None
 
@@ -108,11 +114,6 @@ def reply(message):
         if name == intent:
             return random.choice(answers)
     return random.choice(FALLBACK)
-
-
-def ai_reply(message, history):
-    """FUTURE WORK: plug a language model in here (switched off for the demo)."""
-    raise NotImplementedError("AI mode is future work. Hammy uses scripted replies for now.")
 
 
 if __name__ == "__main__":

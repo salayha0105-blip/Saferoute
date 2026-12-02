@@ -19,17 +19,17 @@ loaded the whole time: changing From / To / time only sends it new data, and
 the routes GROW from the place picked last. No black flash, no reload.
 """
 
+import os
+
 import pandas as pd
 import streamlit as st
 
 from road_graph import build_graph
 from routing import MODES, a_star, attach_risk, describe_route
 from hammy_widget import hammy_widget
-from map_component import safer_map, street_name, walk_notes
+from map_component import route_line, safer_map, street_name, walk_notes
 from safety_tools import battery_warning, checkin_panel, panic_button, start_checkin
 from theme import apply_theme, sidebar_brand, sky_banner, summary_strip
-
-import os
 
 ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.png")   # "S" drawn as a road
 st.set_page_config(page_title="Safe Route Lahore", page_icon=ICON, layout="wide")
@@ -101,28 +101,7 @@ def compute_routes(start, goal, slot):
     for mode, weight in MODES.items():
         path, _ = a_star(G, start, goal, weight)
         info = describe_route(G, path)
-        shape = []
-        for a, b in zip(path, path[1:]):
-            pts = list(G[a][b]["shape"])
-            # Make the street run in walking direction: the end nearest to junction
-            # `a` goes first. (Comparing exact points failed because of rounding,
-            # which drew streets backwards and made the line double back on itself.)
-            ax, ay = G.nodes[a]["pos"]
-            near = lambda p: (p[0] - ax) ** 2 + (p[1] - ay) ** 2
-            if near(pts[-1]) < near(pts[0]):
-                pts = pts[::-1]
-            if shape and pts and near(pts[0]) < 1e-9 and shape[-1] == pts[0]:
-                pts = pts[1:]                         # don't repeat the shared junction point
-            shape += [tuple(p) for p in pts]
-        # Remove "spurs" (A -> B -> back to A): OSM sometimes has a tiny dead-end
-        # bit, which would look like a doubled line on the map.
-        clean = []
-        for pt in shape:
-            if len(clean) >= 2 and clean[-2] == pt:
-                clean.pop()
-            else:
-                clean.append(pt)
-        out[mode] = {"path": path, "info": info, "shape": clean}
+        out[mode] = {"path": path, "info": info, "shape": route_line(G, path)}
     notes = walk_notes(G, out["safety-first"]["path"], slot.upper().replace("PM", " PM"))
     return out, notes
 

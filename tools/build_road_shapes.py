@@ -25,15 +25,12 @@ Input: data/osm/gulberg_walk.graphml (downloaded by the GitHub Action
 """
 import json
 import math
-import os
-import sys
 
 import networkx as nx
 import numpy as np
 import osmnx as ox
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from road_graph import JUNCTIONS, SEGMENTS  # noqa: E402
+from hand_traced_map import JUNCTIONS, SEGMENTS   # our hand-drawn map (same folder)
 
 # Step 1: calibration points: (pixel on our map) -> (real lat, lon from OSM)
 CALIBRATION = [

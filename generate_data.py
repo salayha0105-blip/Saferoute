@@ -1,6 +1,5 @@
 """
-Safe Route Lahore - synthetic data generator
-============================================
+Step 1: synthetic (made-up) data generator
 
 WHAT THIS FILE DOES (in one sentence):
   It invents realistic night-time safety data for our 43 Gulberg III street
@@ -223,7 +222,7 @@ def distances_to_help():
     with open("data/osm/pois.json") as f:
         pois = json.load(f)
 
-    def metres(a, b):   # flat-earth distance, accurate at this small scale
+    def metres(a, b):   # flat-earth distance in metres (fine for an area 1 km wide)
         return math.hypot((a[0] - b[0]) * 111_000, (a[1] - b[1]) * 94_650)
 
     out = {}
@@ -270,7 +269,7 @@ def main():
                     row[f"rating_{i}"] = int(r)
                 row["mean_rating"] = round(float(ratings.mean()), 2)
                 row["label"] = rating_to_label(row["mean_rating"])
-                row["hidden_score"] = round(score, 2)   # kept ONLY for the rule-based baseline
+                row["hidden_score"] = round(score, 2)   # for checking only: the models never see it
                 row["data_source"] = "synthetic"
                 rows.append(row)
 

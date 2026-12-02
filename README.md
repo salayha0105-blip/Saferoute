@@ -9,6 +9,8 @@ CSC 241 Artificial Intelligence final project, Fall 2026. SDG 11.2 (safe transpo
 
 ## How it works
 
+New to the code? Start with [CODE-GUIDE.md](CODE-GUIDE.md) (one line per file).
+
 | Step | File | AI technique (course week) |
 |---|---|---|
 | 1. Generate 1,290 rows of street features and simulated ratings | `generate_data.py` | n/a (data) |

@@ -67,6 +67,33 @@ def walk_notes(G, path, slot_label):
     return notes
 
 
+def route_line(G, path):
+    """Join the street shapes along a route into one line for the map."""
+    line = []
+    for a, b in zip(path, path[1:]):
+        points = list(G[a][b]["shape"])
+        # 1. Make the street run in walking direction: the end nearest junction a goes first.
+        a_lat, a_lon = G.nodes[a]["pos"]
+        def dist2(p):
+            return (p[0] - a_lat) ** 2 + (p[1] - a_lon) ** 2
+        if dist2(points[-1]) < dist2(points[0]):
+            points.reverse()
+        # 2. Don't repeat the junction point shared with the previous street.
+        if line and points and dist2(points[0]) < 1e-9 and line[-1] == points[0]:
+            points = points[1:]
+        line += [tuple(p) for p in points]
+
+    # 3. Remove tiny dead-ends (A -> B -> back to A) from OpenStreetMap,
+    #    which would look like a doubled line.
+    clean = []
+    for point in line:
+        if len(clean) >= 2 and clean[-2] == point:
+            clean.pop()
+        else:
+            clean.append(point)
+    return clean
+
+
 def safer_map(data, key="safer_map", height=600):
     """Draw the map. Returns the last click from the map (or None)."""
     data = dict(data, height=height)
