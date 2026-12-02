@@ -10,14 +10,16 @@ WHAT THE USER DOES:
   2. Picks the time (6, 9 or 11 PM).
      (or clicks any dot on the map and presses "Start here" / "Go here").
   3. Taps the route pills in the map's corner to show or hide each option:
-        Fastest       (grey)   - shortest distance, ignores safety
-        Balanced      (blue)   - a less-safe street counts as up to 4x longer
-        Safety-first  (purple) - a less-safe street counts as up to 11x longer
+        Fastest       (red)    - shortest distance, ignores safety
+        Balanced      (yellow) - a less-safe street counts as up to 4x longer
+        Safety-first  (green)  - a less-safe street counts as up to 11x longer
 
 The map is a custom component (map_component.py + map_frontend/) that stays
 loaded the whole time: changing From / To / time only sends it new data, and
 the routes GROW from the place picked last. No black flash, no reload.
 """
+
+import os
 
 import pandas as pd
 import streamlit as st
@@ -25,22 +27,21 @@ import streamlit as st
 from road_graph import build_graph
 from routing import MODES, a_star, attach_risk, describe_route
 from hammy_widget import hammy_widget
-from map_component import safer_map, street_name, walk_notes
+from map_component import route_line, safer_map, street_name, walk_notes
 from safety_tools import battery_warning, checkin_panel, panic_button, start_checkin
 from theme import apply_theme, sidebar_brand, sky_banner, summary_strip
-
-import os
 
 ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.png")   # "S" drawn as a road
 st.set_page_config(page_title="Safe Route Lahore", page_icon=ICON, layout="wide")
 apply_theme()
 
-# Each route option has its own colour and line width.
+# Each route option has a traffic-light colour: red = fastest (ignores safety),
+# yellow = balanced, green = safety-first.
 ROUTE_STYLE = {
     #  mode:          (colour,    emoji, line width)
-    "fastest":       ("#8a8fa3", "⬜", 9),
-    "balanced":      ("#2e8bff", "🟦", 6),
-    "safety-first":  ("#9b4dff", "🟪", 4),
+    "fastest":       ("#e53935", "🟥", 9),
+    "balanced":      ("#f5b301", "🟨", 6),
+    "safety-first":  ("#1e9e55", "🟩", 4),
 }
 SLOT_NAMES = {"6 PM": "6pm", "9 PM": "9pm", "11 PM": "11pm"}
 
@@ -100,28 +101,7 @@ def compute_routes(start, goal, slot):
     for mode, weight in MODES.items():
         path, _ = a_star(G, start, goal, weight)
         info = describe_route(G, path)
-        shape = []
-        for a, b in zip(path, path[1:]):
-            pts = list(G[a][b]["shape"])
-            # Make the street run in walking direction: the end nearest to junction
-            # `a` goes first. (Comparing exact points failed because of rounding,
-            # which drew streets backwards and made the line double back on itself.)
-            ax, ay = G.nodes[a]["pos"]
-            near = lambda p: (p[0] - ax) ** 2 + (p[1] - ay) ** 2
-            if near(pts[-1]) < near(pts[0]):
-                pts = pts[::-1]
-            if shape and pts and near(pts[0]) < 1e-9 and shape[-1] == pts[0]:
-                pts = pts[1:]                         # don't repeat the shared junction point
-            shape += [tuple(p) for p in pts]
-        # Remove "spurs" (A -> B -> back to A): OSM sometimes has a tiny dead-end
-        # bit, which would look like a doubled line on the map.
-        clean = []
-        for pt in shape:
-            if len(clean) >= 2 and clean[-2] == pt:
-                clean.pop()
-            else:
-                clean.append(pt)
-        out[mode] = {"path": path, "info": info, "shape": clean}
+        out[mode] = {"path": path, "info": info, "shape": route_line(G, path)}
     notes = walk_notes(G, out["safety-first"]["path"], slot.upper().replace("PM", " PM"))
     return out, notes
 
@@ -139,7 +119,7 @@ places, streets, centre = map_basics()
 pos = {p["name"]: p["pos"] for p in places}
 same_place = start == goal
 if same_place:
-    routes, notes = {m: {"path": [start], "info": {"length_m": 0, "avg_risk": 0.0, "segments": []},
+    routes, notes = {m: {"path": [start], "info": {"length_m": 0, "avg_risk": 0.0, "avg_safety": 1.0, "band": "-", "segments": []},
                          "shape": []} for m in MODES}, []
 else:
     routes, notes = compute_routes(start, goal, SLOT_NAMES[slot_label])
@@ -186,7 +166,8 @@ with st.container(key="alerts"):     # floats in the top-right corner, never pus
 # ---------------- map ----------------
 map_data = {
     "routes": [{"mode": m, "label": m.capitalize(), "colour": ROUTE_STYLE[m][0], "width": ROUTE_STYLE[m][2],
-                "length_m": routes[m]["info"]["length_m"], "avg_risk": routes[m]["info"]["avg_risk"], "shape": [list(p) for p in routes[m]["shape"]]}
+                "length_m": routes[m]["info"]["length_m"], "avg_safety": routes[m]["info"]["avg_safety"],
+                "band": routes[m]["info"]["band"], "shape": [list(p) for p in routes[m]["shape"]]}
                for m in MODES],
     "start": {"name": start, "pos": pos[start]},
     "goal": {"name": goal, "pos": pos[goal]},
@@ -224,13 +205,14 @@ with details_tab:
         "Route": f"{ROUTE_STYLE[m][1]} {m.capitalize()}",
         "Distance (m)": routes[m]["info"]["length_m"],
         "Extra vs fastest": f"+{routes[m]['info']['length_m'] - fastest['length_m']} m",
-        "Average risk (0-1)": f"{routes[m]['info']['avg_risk']:.2f}",
+        "Safety (0-1)": f"{routes[m]['info']['avg_safety']:.2f}",
+        "Range": routes[m]["info"]["band"],
     } for m in selected])
     st.dataframe(table, hide_index=True, use_container_width=True)
 
     # Two options can pick the SAME route. That is expected, not a bug: if the
     # balanced route already avoids the less-safe streets, a bigger safety
-    # weight has no safer detour left to choose (true for 88% of pairs at 11 PM).
+    # weight has no safer detour left to choose (true for about 94% of pairs at 11 PM).
     for i, m in enumerate(selected):
         for earlier in selected[:i]:
             if routes[m]["path"] == routes[earlier]["path"]:
@@ -243,10 +225,11 @@ with details_tab:
     with st.expander("How does this work?", expanded=True):
         st.markdown(
             "- A **decision tree** predicts each street's safety from lighting, open shops, "
-            "cameras, guards, police, main road vs gali, distance to police and hospital, other women around and time of night.\n"
-            "- **Fuzzy logic** turns the prediction into words like *less safe after 9 PM*.\n"
+            "cameras, guards, police, main road vs gali, distance to police and hospital and time of night.\n"
+            "- **Fuzzy logic** blends that prediction with the street's lighting into one safety score (0-1), "
+            "shown as a range: **0.70-1.00 Safer**, **0.50-0.70 Be careful**, **0.30-0.50 Risky**, **0-0.30 Avoid**.\n"
             "- **A\\* search** finds the cheapest route, where "
-            "cost = length × (1 + weight × risk). Weight: fastest 0, balanced 3, safety-first 10. "
+            "cost = length × (1 + weight × (1 − safety)). Weight: fastest 0, balanced 3, safety-first 10. "
             "A higher weight makes less-safe streets 'feel' longer, so the search goes around them.\n"
             "- ⚠️ The safety data is **synthetic** (generated by documented rules), approved for this "
             "course prototype. Do not use it for real travel decisions."

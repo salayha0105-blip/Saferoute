@@ -45,7 +45,7 @@ def street_name(segment_id):
 
 def walk_notes(G, path, slot_label):
     """One short line from Hammy at the start of each new street on the route.
-    Uses the same decision-tree risk and fuzzy words as the rest of the app."""
+    Uses the same fuzzy safety ranges as the rest of the app."""
     notes, last = [], None
     for u, v in zip(path, path[1:]):
         d = G[u][v]
@@ -54,14 +54,44 @@ def walk_notes(G, path, slot_label):
             continue
         last = name
         name = name[0].upper() + name[1:]
-        if d["fuzzy_word"] == "less safe":
-            text = f"{name} is less safe at {slot_label}. Walk briskly and stay where it's lit, I'm right here 💛"
-        elif d["fuzzy_word"] == "be careful":
-            text = f"{name}: be a little careful at {slot_label}. Keep your phone handy 📱"
+        band = d["band"]
+        if band == "Avoid":
+            text = f"{name} is one to avoid at {slot_label} if you can. Walk briskly, stay where it's lit, I'm right here 💛"
+        elif band == "Risky":
+            text = f"{name} is risky at {slot_label}. Stay on the lit side and keep your phone handy 📱"
+        elif band == "Be careful":
+            text = f"{name}: be a little careful at {slot_label} 👀"
         else:
             text = f"{name} is one of the safer streets at {slot_label} ✨"
         notes.append({"pos": list(G.nodes[u]["pos"]), "text": text})
     return notes
+
+
+def route_line(G, path):
+    """Join the street shapes along a route into one line for the map."""
+    line = []
+    for a, b in zip(path, path[1:]):
+        points = list(G[a][b]["shape"])
+        # 1. Make the street run in walking direction: the end nearest junction a goes first.
+        a_lat, a_lon = G.nodes[a]["pos"]
+        def dist2(p):
+            return (p[0] - a_lat) ** 2 + (p[1] - a_lon) ** 2
+        if dist2(points[-1]) < dist2(points[0]):
+            points.reverse()
+        # 2. Don't repeat the junction point shared with the previous street.
+        if line and points and dist2(points[0]) < 1e-9 and line[-1] == points[0]:
+            points = points[1:]
+        line += [tuple(p) for p in points]
+
+    # 3. Remove tiny dead-ends (A -> B -> back to A) from OpenStreetMap,
+    #    which would look like a doubled line.
+    clean = []
+    for point in line:
+        if len(clean) >= 2 and clean[-2] == point:
+            clean.pop()
+        else:
+            clean.append(point)
+    return clean
 
 
 def safer_map(data, key="safer_map", height=600):
