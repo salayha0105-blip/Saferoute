@@ -86,18 +86,18 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem; }
 /* sidebar tabs: small pills that fit three across */
 [data-testid="stSidebar"] .stTabs [role="tablist"] { gap: 6px; }
-[data-testid="stSidebar"] .stTabs [role="tab"] { padding: 5px 0 !important; flex: 1; justify-content: center; }
-[data-testid="stSidebar"] .stTabs [role="tab"] p { font-size: .8rem !important; }
+[data-testid="stSidebar"] .stTabs [role="tab"] { padding: 3px 0 !important; flex: 1; justify-content: center; border-radius: 8px !important; }
+[data-testid="stSidebar"] .stTabs [role="tab"] p { font-size: .74rem !important; }
 [data-testid="stSidebar"] .stTabs [role="tabpanel"] { padding-top: .45rem; }
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] { margin-bottom: 0; min-height: 0; }
 [data-testid="stSidebarHeader"] { display: none; }
 [data-testid="stSidebar"] { min-width: 330px !important; max-width: 330px !important; }
 [class*="st-key-card_"] [data-testid="stMarkdownContainer"] p { margin-bottom: 0; }
 [class*="st-key-card_"] .stElementContainer:has(.card-h) { margin-bottom: 2px; }
-.brand { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
-.brand .logo { width: 40px; height: 40px; border-radius: 14px; flex: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); }
-.brand .name { font: 600 1.18rem "Poppins", sans-serif; color: var(--navy); line-height: 1.1; }
-.brand .tag { font-size: .76rem; color: var(--navy-soft); font-weight: 500; }
+.brand { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.brand .logo { width: 48px; height: 48px; border-radius: 14px; flex: none; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); }
+.brand .name { white-space: nowrap; font: 700 1.42rem "Poppins", sans-serif; letter-spacing: -.01em; color: var(--navy); line-height: 1.1; }
+.brand .tag { font-size: .78rem; color: var(--navy-soft); font-weight: 500; }
 
 [class*="st-key-card_"] { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 12px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, .25); gap: .55rem; }
@@ -168,17 +168,60 @@ h1, h2, h3, h4, h5, [data-testid="stHeading"] *, .stTabs button p { font-family:
 .stat .s { font-size: .72rem; color: var(--navy-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stat > div:last-child { min-width: 0; }
 @media (max-width: 900px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- right column: info tabs on top, Hammy below ---------- */
+.block-container { padding-top: 1rem !important; padding-left: 1.5rem !important; padding-right: 1.5rem !important; max-width: none !important; }
+.st-key-info_box { height: 262px !important; max-height: 262px !important; flex: 0 0 262px !important; overflow: hidden; }
+.st-key-info_box .stTabs [role="tablist"] { gap: 6px; }
+.st-key-info_box .stTabs [role="tab"] { padding: 3px 0 !important; flex: 1; justify-content: center; border-radius: 8px !important; }
+.st-key-info_box .stTabs [role="tab"] p { font-size: .74rem !important; }
+.st-key-info_box .stTabs [role="tabpanel"] { padding-top: .5rem; }
+.st-key-info_box .strip { grid-template-columns: 1fr; gap: 6px; }
+.st-key-info_box .stat { padding: 6px 10px; gap: 10px; border-radius: 12px; }
+.st-key-info_box .stat .ic { width: 28px; height: 28px; font-size: 14px; }
+.st-key-info_box .stat > div:last-child { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8px; align-items: baseline; width: 100%; }
+.st-key-info_box .stat .k { grid-column: 1 / -1; font-size: .62rem; }
+.st-key-info_box .stat .v { font-size: .86rem; }
+.st-key-info_box .stat .s { font-size: .68rem; text-align: right; }
+table.rt { width: 100%; border-collapse: collapse; font-size: .78rem; color: var(--navy); background: var(--card);
+  border-radius: 12px; overflow: hidden; margin-bottom: 4px; }
+table.rt th { text-align: left; font-weight: 600; color: var(--navy-soft); font-size: .68rem; text-transform: uppercase; letter-spacing: .03em; }
+table.rt th, table.rt td { padding: 5px 9px; border-bottom: 1px solid var(--line); }
+table.rt tr:last-child td { border-bottom: none; }
+.small-note { font-size: .74rem; color: var(--navy-soft); margin: 2px 0 4px; }
+.paths { font-size: .76rem; color: var(--navy-soft); line-height: 1.55; }
+.paths b { color: var(--navy); font-weight: 600; }
+ul.how { margin: 0; padding: 12px 14px 12px 28px; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  font-size: .8rem; line-height: 1.45; color: var(--navy-soft); }
+ul.how li { margin-bottom: 6px; } ul.how b { color: var(--navy); font-weight: 600; }
+
+/* plan card: From and To closer together */
+.st-key-card_plan { gap: .3rem !important; padding-top: 10px !important; }
+.st-key-card_plan [data-testid="stWidgetLabel"] p { font-size: .76rem !important; }
+.st-key-card_plan .stButton button { min-height: 32px; padding: 2px 10px; }
+.st-key-card_plan [data-testid="stSlider"] { padding-bottom: 4px; }
+/* SOS: the tiny line under the button */
+.sos-small { font-size: .6rem; line-height: 1.3; color: var(--navy-soft); text-align: center; margin-top: 6px; }
+/* right-column info tabs */
+.info { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.info .big { font: 600 1.05rem "Poppins", sans-serif; color: var(--navy); }
+.info .sub { font-size: .72rem; color: var(--navy-soft); margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info .row { display: flex; justify-content: space-between; align-items: center; font-size: .76rem; color: var(--navy-soft);
+  padding: 4px 6px; border-radius: 8px; }
+.info .row b { color: var(--navy); font-weight: 600; }
+.info .row.on { background: var(--card2); color: var(--navy); }
+.chip-band { display: inline-block; color: #fff; font-size: .64rem; font-weight: 600; border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+.info .bar { height: 8px; background: var(--card2); border-radius: 6px; overflow: hidden; margin-top: 6px; }
+.info .bar div { height: 100%; border-radius: 6px; }
+.info .here { border-left: 4px solid; padding: 6px 10px; background: var(--card2); border-radius: 8px; font-size: .86rem; color: var(--navy); font-weight: 600; }
+.st-key-info_box [data-testid="stRadio"] { margin-bottom: -6px; }
+[data-testid="stSliderThumbValue"], [data-testid="stSliderThumbValue"] * { color: var(--navy) !important; font-weight: 600; }
+.st-key-info_box [data-testid="stRadio"] label p { font-size: .74rem !important; }
 </style>
 """
 
 def apply_theme():
     st.markdown(CSS, unsafe_allow_html=True)
-
-
-def sky_banner(slot_label):
-    """The black top bar: only the app name, big (Snaf's choice, round 6).
-    The time and the "synthetic data" note are still shown in the sidebar."""
-    st.markdown('<div class="sky"><h1>Safe Route Lahore</h1></div>', unsafe_allow_html=True)
 
 
 def _icon_uri():
@@ -192,8 +235,7 @@ def _icon_uri():
 
 def sidebar_brand():
     st.markdown(f'<div class="brand"><img class="logo" src="{_icon_uri()}" alt="Safe Route logo"><div>'
-                '<div class="name">Safe Route Lahore</div>'
-                '<div class="tag">Your companion for safer night walks</div></div></div>', unsafe_allow_html=True)
+                '<div class="name">Safe Route Lahore</div></div></div>', unsafe_allow_html=True)
 
 
 def summary_strip(routes, same_place, slot_label, contacts, battery, worst=None):

@@ -29,7 +29,7 @@ from routing import MODES, a_star, attach_risk, describe_route
 from hammy_widget import hammy_widget
 from map_component import route_line, safer_map, street_name, walk_notes
 from safety_tools import battery_warning, checkin_panel, panic_button, start_checkin
-from theme import apply_theme, sidebar_brand, sky_banner, summary_strip
+from theme import apply_theme, sidebar_brand
 
 ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.png")   # "S" drawn as a road
 st.set_page_config(page_title="Safe Route Lahore", page_icon=ICON, layout="wide")
@@ -44,6 +44,25 @@ ROUTE_STYLE = {
     "safety-first":  ("#1e9e55", "🟩", 4),
 }
 SLOT_NAMES = {"6 PM": "6pm", "9 PM": "9pm", "11 PM": "11pm"}
+# The user can pick ANY hour. Our street data was measured at 6, 9 and 11 PM,
+# so each hour uses the nearest measured time:
+#   6 AM - 7:59 PM  -> 6 PM data  (shops open, streets busy)
+#   8 PM - 9:59 PM  -> 9 PM data
+#   10 PM - 5:59 AM -> 11 PM data (late night)
+HOURS = [f"{h % 12 or 12} {'AM' if h < 12 else 'PM'}" for h in range(24)]
+
+
+def hour_to_slot(hour_label):
+    h = HOURS.index(hour_label)
+    if 6 <= h < 20:
+        return "6 PM"
+    if 20 <= h < 22:
+        return "9 PM"
+    return "11 PM"
+
+
+# Colours for the safety ranges (same traffic-light idea as the routes).
+BAND_COLOUR = {"Safer": "#1e9e55", "Be careful": "#f5b301", "Risky": "#e53935", "Avoid": "#b71c1c", "-": "#8a8a92"}
 
 
 @st.cache_data
@@ -77,7 +96,8 @@ with st.sidebar:
         start = st.selectbox("From", nodes, key="from_sel")
         goal = st.selectbox("To", nodes, key="to_sel")
         st.button("⇅ Swap", on_click=swap_places, use_container_width=True)
-        slot_label = st.radio("Time of night", list(SLOT_NAMES), index=2, horizontal=True)
+        hour_label = st.select_slider("Time", HOURS, value="11 PM")
+        slot_label = hour_to_slot(hour_label)
     sos_box = st.container(key="card_sos")      # filled in below, once we know the last location
     st.markdown('<div class="side-foot"><b>Synthetic</b> data · CSC 241 prototype. '
                 'Real danger: call <b>15</b>.</div>', unsafe_allow_html=True)
@@ -92,7 +112,6 @@ st.session_state.prev_pair = (start, goal)
 grow_from = st.session_state.get("grow_from", "start")
 
 segment_risk = load_risk()
-sky_banner(slot_label)
 
 
 # ---------------- compute every route ----------------
@@ -106,7 +125,11 @@ def compute_routes(start, goal, slot):
         info = describe_route(G, path)
         out[mode] = {"path": path, "info": info, "shape": route_line(G, path)}
     notes = walk_notes(G, out["safety-first"]["path"], slot.upper().replace("PM", " PM"))
-    return out, notes
+    # "Where you are now" for the demo: the street halfway along the balanced route.
+    p = out["balanced"]["path"]
+    mid = G[p[max(0, len(p) // 2 - 1)]][p[max(1, len(p) // 2)]]
+    here = (street_name(mid["segment_id"]), mid["band"])
+    return out, notes, here
 
 
 @st.cache_data
@@ -124,8 +147,9 @@ same_place = start == goal
 if same_place:
     routes, notes = {m: {"path": [start], "info": {"length_m": 0, "avg_risk": 0.0, "avg_safety": 1.0, "band": "-", "segments": []},
                          "shape": []} for m in MODES}, []
+    here = (start, "-")
 else:
-    routes, notes = compute_routes(start, goal, SLOT_NAMES[slot_label])
+    routes, notes, here = compute_routes(start, goal, SLOT_NAMES[slot_label])
 
 # ---------------- safety tools (simulated) ----------------
 # "Last known location" for the demo: halfway along the balanced route.
@@ -136,7 +160,9 @@ with sos_box:
     st.markdown('<div class="card-h sos">Emergency</div>', unsafe_allow_html=True)
     panic_button(last_location)
     st.markdown('<div class="hotlines"><span><b>15</b> Police</span><span><b>1122</b> Rescue</span>'
-                '<span><b>1043</b> Women\'s</span></div>', unsafe_allow_html=True)
+                '<span><b>1043</b> Women\'s</span></div>'
+                '<div class="sos-small">This will call all your contacts that you have given us and forward your '
+                'location to every nearby facility for security.</div>', unsafe_allow_html=True)
 with contacts_tab, st.container(key="card_contacts"):
     contacts_text = st.text_input("Who should know where you are?", "Ammi, Best friend",
                                   help="Separate names with commas.")
@@ -175,58 +201,49 @@ map_data = {
     "message": "Pick two different places 🙂" if same_place else "",
 }
 
-# Three tabs, so nothing needs scrolling: the map with Hammy, the route numbers,
-# and how the AI works.
-map_tab, details_tab, how_tab = st.tabs(["🗺️ Map & Hammy", "📋 Route details", "🧠 How it works"])
+# Layout (no scrolling): the map fills the middle column. The right column has
+# three small tabs on top (distance, time & risk, battery & place) and Hammy below.
+middle, right = st.columns([1.75, 1], gap="medium")
+with middle:
+    safer_map(map_data, height=560)   # the map stretches itself to fit the screen
 
-with map_tab:
-    summary_strip(routes, same_place, slot_label, st.session_state.contacts, battery,
-                  worst=(street_name(routes["safety-first"]["info"]["worst_segment"][0]),
-                         routes["safety-first"]["info"]["worst_segment"][2]) if not same_place else None)
-    left, right = st.columns([3, 2])
-    with left:
-        safer_map(map_data, height=560)   # the map stretches itself to fit the screen
-    with right:
-        hammy_widget()
+with right:
+    with st.container(key="info_box"):
+        dist_tab, risk_tab, phone_tab = st.tabs(["Distance", "Time & risk", "Battery & place"])
+    hammy_widget()
 
-# ---------------- route details ----------------
-with details_tab:
-    st.subheader(f"Routes at {slot_label}")
-    if same_place:
-        st.info("Pick two different places.")
-    selected = list(ROUTE_STYLE)
-    fastest = routes["fastest"]["info"]
-    table = pd.DataFrame([{
-        "Route": f"{ROUTE_STYLE[m][1]} {m.capitalize()}",
-        "Distance (m)": routes[m]["info"]["length_m"],
-        "Extra vs fastest": f"+{routes[m]['info']['length_m'] - fastest['length_m']} m",
-        "Safety (0-1)": f"{routes[m]['info']['avg_safety']:.2f}",
-        "Range": routes[m]["info"]["band"],
-    } for m in selected])
-    st.dataframe(table, hide_index=True, use_container_width=True)
 
-    # Two options can pick the SAME route. That is expected, not a bug: if the
-    # balanced route already avoids the less-safe streets, a bigger safety
-    # weight has no safer detour left to choose (true for about 94% of pairs at 11 PM).
-    for i, m in enumerate(selected):
-        for earlier in selected[:i]:
-            if routes[m]["path"] == routes[earlier]["path"]:
-                st.info(f"{m.capitalize()} picks the same route as {earlier.capitalize()} here: "
-                        "there is no safer detour nearby.")
-                break
-    for m in selected:
-        st.markdown(f"**{ROUTE_STYLE[m][1]} {m.capitalize()}:** " + " → ".join(routes[m]["info"]["segments"]))
+def chip(band):
+    """A small coloured label: green Safer, yellow Be careful, red Risky / Avoid."""
+    return f'<span class="chip-band" style="background:{BAND_COLOUR.get(band, "#8a8a92")}">{band}</span>'
 
-with how_tab:
-    with st.container(key="card_how"):
-        st.markdown(
-            "- A **decision tree** predicts each street's safety from lighting, open shops, "
-            "cameras, guards, police, main road vs gali, distance to police and hospital and time of night.\n"
-            "- **Fuzzy logic** blends that prediction with the street's lighting into one safety score (0-1), "
-            "shown as a range: **0.70-1.00 Safer**, **0.50-0.70 Be careful**, **0.30-0.50 Risky**, **0-0.30 Avoid**.\n"
-            "- **A\\* search** finds the cheapest route, where "
-            "cost = length × (1 + weight × (1 − safety)). Weight: fastest 0, balanced 3, safety-first 10. "
-            "A higher weight makes less-safe streets 'feel' longer, so the search goes around them.\n"
-            "- ⚠️ The safety data is **synthetic** (generated by documented rules), approved for this "
-            "course prototype. Do not use it for real travel decisions."
-        )
+
+NAMES = {m: m.capitalize() for m in MODES}
+
+# Tab 1: distance, and which route you picked.
+with dist_tab:
+    chosen = st.radio("Route", list(MODES), index=2, horizontal=True, key="chosen_route",
+                      format_func=lambda m: NAMES[m], label_visibility="collapsed")
+    info = routes[chosen]["info"]
+    rows = "".join(f'<div class="row{" on" if m == chosen else ""}"><span>{ROUTE_STYLE[m][1]} {NAMES[m]}</span>'
+                   f'<b>{routes[m]["info"]["length_m"]} m</b></div>' for m in MODES)
+    st.markdown(f'<div class="info"><div class="big">{ROUTE_STYLE[chosen][1]} {NAMES[chosen]} · '
+                f'{info["length_m"] / 1000:.2f} km</div>'
+                f'<div class="sub">{start} → {goal}</div>{rows}</div>', unsafe_allow_html=True)
+
+# Tab 2: time, and the risk of each route at that time (risk = 1 - safety score).
+with risk_tab:
+    rows = "".join(f'<div class="row"><span>{ROUTE_STYLE[m][1]} {NAMES[m]}</span>'
+                   f'<span><b>{round((1 - routes[m]["info"]["avg_safety"]) * 100)}% risk</b> '
+                   f'{chip(routes[m]["info"]["band"])}</span></div>' for m in MODES)
+    st.markdown(f'<div class="info"><div class="big">⏰ {hour_label}</div>'
+                f'<div class="sub">Uses our {slot_label} street data</div>{rows}</div>', unsafe_allow_html=True)
+
+# Tab 3: phone battery, and the street you are on now (coloured by how safe it is).
+with phone_tab:
+    batt_col = "#1e9e55" if battery > 30 else "#f5b301" if battery > 15 else "#e53935"
+    st.markdown(f'<div class="info"><div class="big">🔋 {battery}%</div>'
+                f'<div class="bar"><div style="width:{battery}%;background:{batt_col}"></div></div>'
+                f'<div class="sub" style="margin-top:10px">📍 You are on</div>'
+                f'<div class="here" style="border-color:{BAND_COLOUR.get(here[1], "#8a8a92")}">'
+                f'{here[0][0].upper() + here[0][1:]} {chip(here[1])}</div></div>', unsafe_allow_html=True)
