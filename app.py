@@ -434,7 +434,7 @@ HTML = r"""
   body { margin:0; background:transparent; color:var(--ink); }
   .wrap { display:flex; flex-direction:column; gap:10px; }
   #stage { width:100%; height:260px; flex:none; overflow:hidden; position:relative; border-radius:26px;
-           background: radial-gradient(circle at 50% 42%, #fff4fb 0%, #ffe3ef 38%, #eadfff 72%, rgba(234,223,255,0) 100%); }
+           background: transparent; }
   #stage canvas { display:block; }
   #name { position:absolute; top:12px; left:14px; font:600 14px "Poppins", sans-serif; color:var(--accent);
           background:#141416; border-radius:10px; padding:3px 12px; box-shadow:0 4px 12px rgba(0,0,0,.35); }
