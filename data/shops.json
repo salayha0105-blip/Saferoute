@@ -1,0 +1,1633 @@
+[
+ {
+  "kind": "marketplace",
+  "name": "Liberty Market",
+  "name_en": "",
+  "lat": 31.5112797,
+  "lon": 74.3450076
+ },
+ {
+  "kind": "shop:supermarket",
+  "name": "H Karim Baksh",
+  "name_en": "",
+  "lat": 31.5093842,
+  "lon": 74.342343
+ },
+ {
+  "kind": "cafe",
+  "name": "Indulge",
+  "name_en": "",
+  "lat": 31.5143892,
+  "lon": 74.3512606
+ },
+ {
+  "kind": "shop:supermarket",
+  "name": "Chen one",
+  "name_en": "",
+  "lat": 31.5162632,
+  "lon": 74.3423252
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Gulberg Centre",
+  "name_en": "Gulberg Centre",
+  "lat": 31.5208966,
+  "lon": 74.3468738
+ },
+ {
+  "kind": "fast_food",
+  "name": "سب وے",
+  "name_en": "Subway",
+  "lat": 31.510759,
+  "lon": 74.3458555
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Big City Tower",
+  "name_en": "",
+  "lat": 31.5103601,
+  "lon": 74.3396179
+ },
+ {
+  "kind": "restaurant",
+  "name": "chen one resturant",
+  "name_en": "",
+  "lat": 31.5165498,
+  "lon": 74.3423889
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Hasan Centre",
+  "name_en": "Hasan Centre",
+  "lat": 31.5155307,
+  "lon": 74.3419797
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Fazal Centre",
+  "name_en": "Fazal Centre",
+  "lat": 31.5157005,
+  "lon": 74.341691
+ },
+ {
+  "kind": "bank",
+  "name": "Bank Al-Falah",
+  "name_en": "",
+  "lat": 31.5150524,
+  "lon": 74.3422317
+ },
+ {
+  "kind": "restaurant",
+  "name": "Vouge Towers",
+  "name_en": "",
+  "lat": 31.5087517,
+  "lon": 74.3498654
+ },
+ {
+  "kind": "restaurant",
+  "name": "Eataly Ristorante",
+  "name_en": "",
+  "lat": 31.5191763,
+  "lon": 74.3460254
+ },
+ {
+  "kind": "shop:shoes",
+  "name": "E C S liberty ",
+  "name_en": "",
+  "lat": 31.5112123,
+  "lon": 74.3451553
+ },
+ {
+  "kind": "shop:shoes",
+  "name": "E C S Hussain chowk ",
+  "name_en": "",
+  "lat": 31.5077256,
+  "lon": 74.3496036
+ },
+ {
+  "kind": "cafe",
+  "name": "Turkish Restaurant & Cafe",
+  "name_en": "Turkish Restaurant & Cafe",
+  "lat": 31.510317,
+  "lon": 74.3507033
+ },
+ {
+  "kind": "restaurant",
+  "name": "Monal restaurant Lahore",
+  "name_en": "Monal restaurant",
+  "lat": 31.5097528,
+  "lon": 74.3410388
+ },
+ {
+  "kind": "restaurant",
+  "name": "LA ATRIUM",
+  "name_en": "",
+  "lat": 31.5169274,
+  "lon": 74.3420874
+ },
+ {
+  "kind": "shop:electronics",
+  "name": "Jazz Franchise",
+  "name_en": "",
+  "lat": 31.5097017,
+  "lon": 74.3426161
+ },
+ {
+  "kind": "shop:department_store",
+  "name": "Liberty Heights",
+  "name_en": "Liberty Heights",
+  "lat": 31.511417,
+  "lon": 74.3418842
+ },
+ {
+  "kind": "shop:jewelry",
+  "name": "ARSHAD JEWELER",
+  "name_en": "",
+  "lat": 31.5098405,
+  "lon": 74.3434962
+ },
+ {
+  "kind": "shop:mobile_phone",
+  "name": "AJ Electronics",
+  "name_en": "AJ Electronics",
+  "lat": 31.5116578,
+  "lon": 74.341599
+ },
+ {
+  "kind": "shop:books",
+  "name": "Variety Books",
+  "name_en": "Variety Books",
+  "lat": 31.5089757,
+  "lon": 74.3452027
+ },
+ {
+  "kind": "restaurant",
+  "name": "Gauchos Steak House",
+  "name_en": "",
+  "lat": 31.5187787,
+  "lon": 74.3458421
+ },
+ {
+  "kind": "restaurant",
+  "name": "Qabail Restaurant",
+  "name_en": "",
+  "lat": 31.5128313,
+  "lon": 74.3517481
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Brasserie Lahore",
+  "name_en": "",
+  "lat": 31.5186924,
+  "lon": 74.3457792
+ },
+ {
+  "kind": "restaurant",
+  "name": "Johnny Rockets",
+  "name_en": "",
+  "lat": 31.5083396,
+  "lon": 74.3503866
+ },
+ {
+  "kind": "fast_food",
+  "name": "Fat Burger",
+  "name_en": "",
+  "lat": 31.5084105,
+  "lon": 74.3497294
+ },
+ {
+  "kind": "fast_food",
+  "name": "Burger Hub",
+  "name_en": "",
+  "lat": 31.508662,
+  "lon": 74.3498904
+ },
+ {
+  "kind": "fast_food",
+  "name": "ڈومینوز",
+  "name_en": "Domino's",
+  "lat": 31.5086328,
+  "lon": 74.3507135
+ },
+ {
+  "kind": "cafe",
+  "name": "Freddys Cafe",
+  "name_en": "",
+  "lat": 31.5092886,
+  "lon": 74.3500674
+ },
+ {
+  "kind": "fast_food",
+  "name": "OPTP",
+  "name_en": "",
+  "lat": 31.5086616,
+  "lon": 74.3505888
+ },
+ {
+  "kind": "fast_food",
+  "name": "ہارڈیز",
+  "name_en": "Hardee's",
+  "lat": 31.5095173,
+  "lon": 74.3506655
+ },
+ {
+  "kind": "fuel",
+  "name": "Zoom",
+  "name_en": "",
+  "lat": 31.5100767,
+  "lon": 74.3503346
+ },
+ {
+  "kind": "restaurant",
+  "name": "Bombay Chowpatty",
+  "name_en": "",
+  "lat": 31.5100336,
+  "lon": 74.3501743
+ },
+ {
+  "kind": "fast_food",
+  "name": "Howdy",
+  "name_en": "",
+  "lat": 31.5104129,
+  "lon": 74.3501918
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Faraz Manan",
+  "name_en": "",
+  "lat": 31.5100638,
+  "lon": 74.3507379
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Levi's",
+  "name_en": "",
+  "lat": 31.5104548,
+  "lon": 74.3502954
+ },
+ {
+  "kind": "cafe",
+  "name": "Cafe Page 102",
+  "name_en": "",
+  "lat": 31.5102216,
+  "lon": 74.3507648
+ },
+ {
+  "kind": "restaurant",
+  "name": "Salt and Pepper Village",
+  "name_en": "",
+  "lat": 31.5104594,
+  "lon": 74.3508479
+ },
+ {
+  "kind": "restaurant",
+  "name": "گاؤں",
+  "name_en": "Village",
+  "lat": 31.5106423,
+  "lon": 74.350974
+ },
+ {
+  "kind": "fast_food",
+  "name": "مکڈونلڈز",
+  "name_en": "McDonald's",
+  "lat": 31.5110059,
+  "lon": 74.3509445
+ },
+ {
+  "kind": "shop:jewelry",
+  "name": "Damas Jewelry",
+  "name_en": "",
+  "lat": 31.5111614,
+  "lon": 74.350467
+ },
+ {
+  "kind": "restaurant",
+  "name": "Xi Wang",
+  "name_en": "",
+  "lat": 31.5113009,
+  "lon": 74.3503758
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Ali Towers",
+  "name_en": "",
+  "lat": 31.5111523,
+  "lon": 74.3509123
+ },
+ {
+  "kind": "shop:beauty",
+  "name": "Newlook Beauty Clinic and Spa",
+  "name_en": "",
+  "lat": 31.5113078,
+  "lon": 74.3510786
+ },
+ {
+  "kind": "bank",
+  "name": "Bank of Khyber",
+  "name_en": "",
+  "lat": 31.5115067,
+  "lon": 74.3509767
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Be Smart",
+  "name_en": "",
+  "lat": 31.5123048,
+  "lon": 74.3512207
+ },
+ {
+  "kind": "shop:shoes",
+  "name": "Clarks",
+  "name_en": "",
+  "lat": 31.5124054,
+  "lon": 74.3508077
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Junaid Jamshed",
+  "name_en": "",
+  "lat": 31.5132171,
+  "lon": 74.3514219
+ },
+ {
+  "kind": "shop:nutrition_supplements",
+  "name": "GNC",
+  "name_en": "",
+  "lat": 31.5131988,
+  "lon": 74.3508667
+ },
+ {
+  "kind": "restaurant",
+  "name": "پیزا ہٹ",
+  "name_en": "Pizza Hut",
+  "lat": 31.5130822,
+  "lon": 74.3513978
+ },
+ {
+  "kind": "shop:bakery",
+  "name": "Gourmet Bakers & Sweets",
+  "name_en": "",
+  "lat": 31.512897,
+  "lon": 74.3536964
+ },
+ {
+  "kind": "fast_food",
+  "name": "کینٹکی فرائیڈ چکن",
+  "name_en": "KFC",
+  "lat": 31.5141729,
+  "lon": 74.3516499
+ },
+ {
+  "kind": "shop:bakery",
+  "name": "Kitchen Cuisine",
+  "name_en": "",
+  "lat": 31.5142758,
+  "lon": 74.3516901
+ },
+ {
+  "kind": "restaurant",
+  "name": "Nisa Sultan",
+  "name_en": "",
+  "lat": 31.5139946,
+  "lon": 74.3511161
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Zaka Mall",
+  "name_en": "",
+  "lat": 31.5143216,
+  "lon": 74.3511215
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Chester Bernard",
+  "name_en": "",
+  "lat": 31.5142324,
+  "lon": 74.3510276
+ },
+ {
+  "kind": "shop:shoes",
+  "name": "Servis Mega Store",
+  "name_en": "",
+  "lat": 31.5148338,
+  "lon": 74.3512449
+ },
+ {
+  "kind": "restaurant",
+  "name": "Pomelo Avenue",
+  "name_en": "",
+  "lat": 31.5150807,
+  "lon": 74.3512798
+ },
+ {
+  "kind": "restaurant",
+  "name": "Smoothie Factory",
+  "name_en": "",
+  "lat": 31.5151448,
+  "lon": 74.3518886
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Pearl One",
+  "name_en": "",
+  "lat": 31.5153483,
+  "lon": 74.351953
+ },
+ {
+  "kind": "restaurant",
+  "name": "Chaaye Khana",
+  "name_en": "",
+  "lat": 31.5154626,
+  "lon": 74.3519557
+ },
+ {
+  "kind": "shop:shoes",
+  "name": "Borjan",
+  "name_en": "",
+  "lat": 31.5155655,
+  "lon": 74.3513414
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Famous Brands Store",
+  "name_en": "",
+  "lat": 31.5157164,
+  "lon": 74.3514648
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Pace Shopping Mall",
+  "name_en": "",
+  "lat": 31.5158879,
+  "lon": 74.3520254
+ },
+ {
+  "kind": "fast_food",
+  "name": "سب وے",
+  "name_en": "Subway",
+  "lat": 31.5162583,
+  "lon": 74.3515828
+ },
+ {
+  "kind": "restaurant",
+  "name": "Tabaq Restaurant",
+  "name_en": "",
+  "lat": 31.5165281,
+  "lon": 74.3524438
+ },
+ {
+  "kind": "shop:beauty",
+  "name": "Le Reve",
+  "name_en": "",
+  "lat": 31.516653,
+  "lon": 74.3535596
+ },
+ {
+  "kind": "shop:beauty",
+  "name": "Mariams",
+  "name_en": "",
+  "lat": 31.5165021,
+  "lon": 74.3529803
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Sana Safinaz",
+  "name_en": "",
+  "lat": 31.5167705,
+  "lon": 74.3521729
+ },
+ {
+  "kind": "restaurant",
+  "name": "Cafe Aylanto",
+  "name_en": "",
+  "lat": 31.5168757,
+  "lon": 74.3518081
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Motifz",
+  "name_en": "",
+  "lat": 31.5174213,
+  "lon": 74.3516419
+ },
+ {
+  "kind": "shop:shoes",
+  "name": "Bata City",
+  "name_en": "",
+  "lat": 31.5177734,
+  "lon": 74.3517277
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Agha Noor",
+  "name_en": "",
+  "lat": 31.5181758,
+  "lon": 74.3517974
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Blue Mall",
+  "name_en": "",
+  "lat": 31.5188023,
+  "lon": 74.3515936
+ },
+ {
+  "kind": "restaurant",
+  "name": "Spice Bazzar",
+  "name_en": "",
+  "lat": 31.5187474,
+  "lon": 74.3526396
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Tenth Avenue Mall",
+  "name_en": "",
+  "lat": 31.5190264,
+  "lon": 74.3521246
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Lime Light Flagship Store",
+  "name_en": "",
+  "lat": 31.5190172,
+  "lon": 74.3515507
+ },
+ {
+  "kind": "restaurant",
+  "name": "Tuscany Courtyard Lahore",
+  "name_en": "",
+  "lat": 31.5196895,
+  "lon": 74.3513522
+ },
+ {
+  "kind": "fast_food",
+  "name": "Wings",
+  "name_en": "",
+  "lat": 31.5202643,
+  "lon": 74.3516901
+ },
+ {
+  "kind": "restaurant",
+  "name": "Café Zouk",
+  "name_en": "",
+  "lat": 31.5203649,
+  "lon": 74.3516633
+ },
+ {
+  "kind": "restaurant",
+  "name": "Taipei Chinese Restaurant",
+  "name_en": "",
+  "lat": 31.5203374,
+  "lon": 74.3519959
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Khaadi",
+  "name_en": "",
+  "lat": 31.5206338,
+  "lon": 74.3511295
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sumo",
+  "name_en": "",
+  "lat": 31.5199067,
+  "lon": 74.3500352
+ },
+ {
+  "kind": "shop:department_store",
+  "name": "TGS - The Global Store",
+  "name_en": "",
+  "lat": 31.520524,
+  "lon": 74.3504322
+ },
+ {
+  "kind": "shop:fashion",
+  "name": "KHAS",
+  "name_en": "",
+  "lat": 31.5206978,
+  "lon": 74.3501103
+ },
+ {
+  "kind": "ice_cream",
+  "name": "Andersens Icecream",
+  "name_en": "",
+  "lat": 31.5210028,
+  "lon": 74.3509069
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Generation Flagship Strore",
+  "name_en": "",
+  "lat": 31.5210591,
+  "lon": 74.3491313
+ },
+ {
+  "kind": "cafe",
+  "name": "Sweet Affairs Bakery Cafe",
+  "name_en": "",
+  "lat": 31.5213014,
+  "lon": 74.3491098
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "BEECHTREE",
+  "name_en": "",
+  "lat": 31.5206749,
+  "lon": 74.3488738
+ },
+ {
+  "kind": "restaurant",
+  "name": "Veranda Bistro",
+  "name_en": "",
+  "lat": 31.5204646,
+  "lon": 74.3486592
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Sapphire Retail Store Gulberg",
+  "name_en": "",
+  "lat": 31.5211779,
+  "lon": 74.3485198
+ },
+ {
+  "kind": "restaurant",
+  "name": "Yum Chinese & Thai",
+  "name_en": "",
+  "lat": 31.5214523,
+  "lon": 74.3487182
+ },
+ {
+  "kind": "cafe",
+  "name": "English Tea House",
+  "name_en": "",
+  "lat": 31.521713,
+  "lon": 74.3488255
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Cynosure",
+  "name_en": "",
+  "lat": 31.5212292,
+  "lon": 74.3516123
+ },
+ {
+  "kind": "restaurant",
+  "name": "Lahore Chatkhara",
+  "name_en": "",
+  "lat": 31.521284,
+  "lon": 74.3515051
+ },
+ {
+  "kind": "fast_food",
+  "name": "Burger Corner",
+  "name_en": "",
+  "lat": 31.5213412,
+  "lon": 74.3514192
+ },
+ {
+  "kind": "shop:bakery",
+  "name": "Baba Bakers & Sweets",
+  "name_en": "",
+  "lat": 31.5215881,
+  "lon": 74.350982
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Primark Shopping Mall",
+  "name_en": "",
+  "lat": 31.5217505,
+  "lon": 74.3507433
+ },
+ {
+  "kind": "shop:printing",
+  "name": "InstaPrint",
+  "name_en": "",
+  "lat": 31.5219174,
+  "lon": 74.3507084
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Dandy Designs",
+  "name_en": "",
+  "lat": 31.5220911,
+  "lon": 74.350569
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Origins",
+  "name_en": "",
+  "lat": 31.5223998,
+  "lon": 74.3507379
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Maria B",
+  "name_en": "",
+  "lat": 31.522226,
+  "lon": 74.3509311
+ },
+ {
+  "kind": "shop:books",
+  "name": "Books n Beans",
+  "name_en": "",
+  "lat": 31.5221872,
+  "lon": 74.3562928
+ },
+ {
+  "kind": "restaurant",
+  "name": "Memories Fort Restaurant",
+  "name_en": "",
+  "lat": 31.5223839,
+  "lon": 74.3566898
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sarhad Hotel",
+  "name_en": "",
+  "lat": 31.521954,
+  "lon": 74.3572638
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sichuan Chinese Restaurant",
+  "name_en": "",
+  "lat": 31.5222467,
+  "lon": 74.3543187
+ },
+ {
+  "kind": "marketplace",
+  "name": "Liberty Flower Market",
+  "name_en": "",
+  "lat": 31.508678,
+  "lon": 74.3451799
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "ENEM Store",
+  "name_en": "",
+  "lat": 31.510329,
+  "lon": 74.3435029
+ },
+ {
+  "kind": "marketplace",
+  "name": "Bakar Mandi Lahore",
+  "name_en": "",
+  "lat": 31.5156704,
+  "lon": 74.3415837
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Xinhua Mall",
+  "name_en": "",
+  "lat": 31.5074413,
+  "lon": 74.35401
+ },
+ {
+  "kind": "restaurant",
+  "name": "Nando's",
+  "name_en": "",
+  "lat": 31.5074024,
+  "lon": 74.3550346
+ },
+ {
+  "kind": "cafe",
+  "name": "Coffee Tea & Company",
+  "name_en": "",
+  "lat": 31.5070114,
+  "lon": 74.3542245
+ },
+ {
+  "kind": "fast_food",
+  "name": "Cinnabon",
+  "name_en": "",
+  "lat": 31.5070434,
+  "lon": 74.3534708
+ },
+ {
+  "kind": "cafe",
+  "name": "Chaye Kada",
+  "name_en": "",
+  "lat": 31.5069725,
+  "lon": 74.3533099
+ },
+ {
+  "kind": "shop:bakery",
+  "name": "Bundu Khan Bakers & Sweets",
+  "name_en": "",
+  "lat": 31.5069519,
+  "lon": 74.3550507
+ },
+ {
+  "kind": "restaurant",
+  "name": "Galitos Flame Grilled Chicken",
+  "name_en": "",
+  "lat": 31.5069245,
+  "lon": 74.3554235
+ },
+ {
+  "kind": "restaurant",
+  "name": "Bar.B.Q. Tonight",
+  "name_en": "",
+  "lat": 31.5068605,
+  "lon": 74.3556515
+ },
+ {
+  "kind": "restaurant",
+  "name": "China Town",
+  "name_en": "",
+  "lat": 31.5068536,
+  "lon": 74.3565741
+ },
+ {
+  "kind": "ice_cream",
+  "name": "Marble Slab Creamery Pakistan",
+  "name_en": "",
+  "lat": 31.5067804,
+  "lon": 74.3568263
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Nishat Linen",
+  "name_en": "",
+  "lat": 31.5067781,
+  "lon": 74.3559331
+ },
+ {
+  "kind": "restaurant",
+  "name": "Tierra Nuestra",
+  "name_en": "",
+  "lat": 31.5073567,
+  "lon": 74.3565125
+ },
+ {
+  "kind": "restaurant",
+  "name": "Udon House",
+  "name_en": "",
+  "lat": 31.5076197,
+  "lon": 74.3544981
+ },
+ {
+  "kind": "shop:coffee",
+  "name": "گلوریا جینز",
+  "name_en": "Gloria Jean's",
+  "lat": 31.5074825,
+  "lon": 74.3537069
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Outfitters",
+  "name_en": "",
+  "lat": 31.5075076,
+  "lon": 74.3524999
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Al Fatah Exclusive Mall",
+  "name_en": "",
+  "lat": 31.5070382,
+  "lon": 74.3529385
+ },
+ {
+  "kind": "cafe",
+  "name": "Cafe Costa",
+  "name_en": "",
+  "lat": 31.5071532,
+  "lon": 74.3507457
+ },
+ {
+  "kind": "cafe",
+  "name": "Café Barbera",
+  "name_en": "",
+  "lat": 31.507176,
+  "lon": 74.3506143
+ },
+ {
+  "kind": "cafe",
+  "name": "The Chocolate Room",
+  "name_en": "",
+  "lat": 31.506785,
+  "lon": 74.3499464
+ },
+ {
+  "kind": "restaurant",
+  "name": "Thai Express Way",
+  "name_en": "",
+  "lat": 31.5060761,
+  "lon": 74.3497855
+ },
+ {
+  "kind": "shop:car",
+  "name": "Mercedes-Benz",
+  "name_en": "",
+  "lat": 31.5056919,
+  "lon": 74.3497023
+ },
+ {
+  "kind": "restaurant",
+  "name": "Bamboo Union",
+  "name_en": "",
+  "lat": 31.5189894,
+  "lon": 74.3460743
+ },
+ {
+  "kind": "restaurant",
+  "name": "Patakha Express",
+  "name_en": "",
+  "lat": 31.5089108,
+  "lon": 74.3509137
+ },
+ {
+  "kind": "restaurant",
+  "name": "Meat the cheese",
+  "name_en": "",
+  "lat": 31.5073863,
+  "lon": 74.3486167
+ },
+ {
+  "kind": "restaurant",
+  "name": "Nisa Sultan",
+  "name_en": "",
+  "lat": 31.5143204,
+  "lon": 74.3508309
+ },
+ {
+  "kind": "cafe",
+  "name": "Uncle Tetsu",
+  "name_en": "",
+  "lat": 31.5074871,
+  "lon": 74.3536051
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Wok",
+  "name_en": "",
+  "lat": 31.5187203,
+  "lon": 74.3459702
+ },
+ {
+  "kind": "cafe",
+  "name": "Butlers Chocolate Café",
+  "name_en": "",
+  "lat": 31.5065214,
+  "lon": 74.3499085
+ },
+ {
+  "kind": "restaurant",
+  "name": "PF Changs Pakistan",
+  "name_en": "P.F. Chang's Pakistan",
+  "lat": 31.5161778,
+  "lon": 74.3515334
+ },
+ {
+  "kind": "restaurant",
+  "name": "P.F. Chang's",
+  "name_en": "",
+  "lat": 31.5161743,
+  "lon": 74.3515669
+ },
+ {
+  "kind": "ice_cream",
+  "name": "Benazir Kulfa",
+  "name_en": "",
+  "lat": 31.5085561,
+  "lon": 74.3455544
+ },
+ {
+  "kind": "shop:hairdresser",
+  "name": "Dessange",
+  "name_en": "",
+  "lat": 31.5070074,
+  "lon": 74.3396633
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Pantry",
+  "name_en": "",
+  "lat": 31.5187616,
+  "lon": 74.3459154
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Brasserie",
+  "name_en": "",
+  "lat": 31.5187265,
+  "lon": 74.3458755
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Balcony",
+  "name_en": "",
+  "lat": 31.5186837,
+  "lon": 74.3459302
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sweet Tooth",
+  "name_en": "",
+  "lat": 31.5186764,
+  "lon": 74.346079
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "PFDC",
+  "name_en": "",
+  "lat": 31.5185137,
+  "lon": 74.3457161
+ },
+ {
+  "kind": "cafe",
+  "name": "Mocca",
+  "name_en": "",
+  "lat": 31.5186351,
+  "lon": 74.3461985
+ },
+ {
+  "kind": "restaurant",
+  "name": "Ganache Cafe",
+  "name_en": "",
+  "lat": 31.5185279,
+  "lon": 74.3463969
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Burning Giraffe",
+  "name_en": "",
+  "lat": 31.5186077,
+  "lon": 74.3462616
+ },
+ {
+  "kind": "restaurant",
+  "name": "Molecule Coffee",
+  "name_en": "",
+  "lat": 31.5187975,
+  "lon": 74.3465942
+ },
+ {
+  "kind": "cafe",
+  "name": "Second Cup",
+  "name_en": "",
+  "lat": 31.5190371,
+  "lon": 74.345931
+ },
+ {
+  "kind": "restaurant",
+  "name": "Cafe Beirut",
+  "name_en": "",
+  "lat": 31.5192744,
+  "lon": 74.346089
+ },
+ {
+  "kind": "restaurant",
+  "name": "Rice Bowl",
+  "name_en": "",
+  "lat": 31.5189414,
+  "lon": 74.3462094
+ },
+ {
+  "kind": "restaurant",
+  "name": "The Delicatessen",
+  "name_en": "",
+  "lat": 31.5187017,
+  "lon": 74.3460221
+ },
+ {
+  "kind": "shop:coffee",
+  "name": "گلوریا جینز",
+  "name_en": "Gloria Jean's",
+  "lat": 31.5186453,
+  "lon": 74.3457666
+ },
+ {
+  "kind": "restaurant",
+  "name": "Penthouse",
+  "name_en": "",
+  "lat": 31.5186263,
+  "lon": 74.345868
+ },
+ {
+  "kind": "restaurant",
+  "name": "Mandarin Kitchen",
+  "name_en": "",
+  "lat": 31.5198219,
+  "lon": 74.350039
+ },
+ {
+  "kind": "cafe",
+  "name": "Jade Cafe",
+  "name_en": "",
+  "lat": 31.5067752,
+  "lon": 74.356607
+ },
+ {
+  "kind": "cafe",
+  "name": "Butlers",
+  "name_en": "",
+  "lat": 31.5065704,
+  "lon": 74.349576
+ },
+ {
+  "kind": "restaurant",
+  "name": "NOVU",
+  "name_en": "",
+  "lat": 31.507354,
+  "lon": 74.3485633
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sashas",
+  "name_en": "",
+  "lat": 31.5185921,
+  "lon": 74.3463252
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Suffuse",
+  "name_en": "",
+  "lat": 31.5185735,
+  "lon": 74.3457964
+ },
+ {
+  "kind": "restaurant",
+  "name": "MariBelle",
+  "name_en": "",
+  "lat": 31.5186124,
+  "lon": 74.3459575
+ },
+ {
+  "kind": "fuel",
+  "name": "ٹوٹل",
+  "name_en": "Total",
+  "lat": 31.50898,
+  "lon": 74.3504833
+ },
+ {
+  "kind": "restaurant",
+  "name": "Urban Kitchen",
+  "name_en": "",
+  "lat": 31.5209151,
+  "lon": 74.3520323
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Fiza Bridal",
+  "name_en": "",
+  "lat": 31.5098409,
+  "lon": 74.3463355
+ },
+ {
+  "kind": "shop:travel_agency",
+  "name": "Ambassador Travel & Tours (Pvt) Ltd",
+  "name_en": "",
+  "lat": 31.5164051,
+  "lon": 74.3448677
+ },
+ {
+  "kind": "restaurant",
+  "name": "Dock 27",
+  "name_en": "",
+  "lat": 31.5187003,
+  "lon": 74.350588
+ },
+ {
+  "kind": "shop:car",
+  "name": "Audi Lahore",
+  "name_en": "",
+  "lat": 31.511806,
+  "lon": 74.3419587
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Liberty Plaza",
+  "name_en": "",
+  "lat": 31.5098082,
+  "lon": 74.3465906
+ },
+ {
+  "kind": "shop:computer",
+  "name": "Jeff Heights",
+  "name_en": "",
+  "lat": 31.5169642,
+  "lon": 74.3437167
+ },
+ {
+  "kind": "shop:travel_agency",
+  "name": "Dynamic Tours Private Limited",
+  "name_en": "",
+  "lat": 31.5186165,
+  "lon": 74.3446748
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sarhad Restaurant",
+  "name_en": "",
+  "lat": 31.5220489,
+  "lon": 74.3571413
+ },
+ {
+  "kind": "restaurant",
+  "name": "Kruncheese",
+  "name_en": "",
+  "lat": 31.5069782,
+  "lon": 74.3485789
+ },
+ {
+  "kind": "shop:dairy",
+  "name": "Ambala Milk Shop - Gulberg",
+  "name_en": "",
+  "lat": 31.5153975,
+  "lon": 74.3438628
+ },
+ {
+  "kind": "restaurant",
+  "name": "Mystique Restaurants",
+  "name_en": "",
+  "lat": 31.5205181,
+  "lon": 74.3523862
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Sintone.pk",
+  "name_en": "",
+  "lat": 31.5168629,
+  "lon": 74.3524148
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Ameer Zada",
+  "name_en": "",
+  "lat": 31.5169781,
+  "lon": 74.3523888
+ },
+ {
+  "kind": "shop:books",
+  "name": "Readings",
+  "name_en": "",
+  "lat": 31.519828,
+  "lon": 74.346436
+ },
+ {
+  "kind": "shop:mall",
+  "name": "منی مارکیٹ",
+  "name_en": "Mini Market",
+  "lat": 31.5209101,
+  "lon": 74.3513562
+ },
+ {
+  "kind": "shop:jewelry",
+  "name": "Madina Jewellers",
+  "name_en": "",
+  "lat": 31.5091686,
+  "lon": 74.3454861
+ },
+ {
+  "kind": "shop:fabric",
+  "name": "Manzoor & Hassan Lace Corner",
+  "name_en": "",
+  "lat": 31.509406,
+  "lon": 74.3461921
+ },
+ {
+  "kind": "shop:mobile_phone",
+  "name": "Friends Mobile",
+  "name_en": "",
+  "lat": 31.5154027,
+  "lon": 74.3420684
+ },
+ {
+  "kind": "shop:mobile_phone",
+  "name": "BI Traders",
+  "name_en": "",
+  "lat": 31.5154309,
+  "lon": 74.3420878
+ },
+ {
+  "kind": "shop:mobile_phone",
+  "name": "The MOBILE Group",
+  "name_en": "",
+  "lat": 31.5154352,
+  "lon": 74.3420604
+ },
+ {
+  "kind": "shop:electronics",
+  "name": "Rafay Enterprises",
+  "name_en": "",
+  "lat": 31.5158256,
+  "lon": 74.3429872
+ },
+ {
+  "kind": "restaurant",
+  "name": "Gully Bites",
+  "name_en": "",
+  "lat": 31.5075808,
+  "lon": 74.3476747
+ },
+ {
+  "kind": "shop:computer",
+  "name": "Mustafa Computers",
+  "name_en": "",
+  "lat": 31.5158572,
+  "lon": 74.3411525
+ },
+ {
+  "kind": "shop:hairdresser",
+  "name": "Andy Harrison HairStudio",
+  "name_en": "",
+  "lat": 31.5102114,
+  "lon": 74.3520933
+ },
+ {
+  "kind": "shop:jewelry",
+  "name": "Elvanur Jewels",
+  "name_en": "",
+  "lat": 31.5097923,
+  "lon": 74.3467676
+ },
+ {
+  "kind": "shop:mobile_phone",
+  "name": "Rehan Traders",
+  "name_en": "",
+  "lat": 31.5160995,
+  "lon": 74.3433626
+ },
+ {
+  "kind": "fast_food",
+  "name": "Pizza Hut",
+  "name_en": "",
+  "lat": 31.5191878,
+  "lon": 74.3460334
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Pace Mall",
+  "name_en": "",
+  "lat": 31.5153227,
+  "lon": 74.3425238
+ },
+ {
+  "kind": "fuel",
+  "name": "شیل",
+  "name_en": "Shell",
+  "lat": 31.5099948,
+  "lon": 74.341752
+ },
+ {
+  "kind": "shop:mall",
+  "name": "I.T. Tower",
+  "name_en": "",
+  "lat": 31.5158736,
+  "lon": 74.340987
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Hassan Tower",
+  "name_en": "",
+  "lat": 31.5155331,
+  "lon": 74.3420596
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Mall 1",
+  "name_en": "",
+  "lat": 31.5185989,
+  "lon": 74.3458849
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Aashiana Shopping Centre",
+  "name_en": "",
+  "lat": 31.5125634,
+  "lon": 74.3426296
+ },
+ {
+  "kind": "restaurant",
+  "name": "P.F. Chang's Pakistan",
+  "name_en": "",
+  "lat": 31.5162029,
+  "lon": 74.3514105
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Mall 94",
+  "name_en": "",
+  "lat": 31.5185129,
+  "lon": 74.3462601
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Wilson's Specialty Mall",
+  "name_en": "",
+  "lat": 31.5214446,
+  "lon": 74.3474567
+ },
+ {
+  "kind": "shop:tailor",
+  "name": "Dandy Designs",
+  "name_en": "",
+  "lat": 31.5219949,
+  "lon": 74.3504593
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "Puma",
+  "name_en": "",
+  "lat": 31.5222827,
+  "lon": 74.3500959
+ },
+ {
+  "kind": "shop:mall",
+  "name": "ZAKA Mall",
+  "name_en": "",
+  "lat": 31.5221247,
+  "lon": 74.3503285
+ },
+ {
+  "kind": "restaurant",
+  "name": "Grab Your Meal",
+  "name_en": "",
+  "lat": 31.52218,
+  "lon": 74.3502364
+ },
+ {
+  "kind": "restaurant",
+  "name": "Cafe Zauk",
+  "name_en": "",
+  "lat": 31.5203887,
+  "lon": 74.3517128
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sweet Tooth",
+  "name_en": "",
+  "lat": 31.5205081,
+  "lon": 74.351673
+ },
+ {
+  "kind": "restaurant",
+  "name": "Taipei Chinese",
+  "name_en": "",
+  "lat": 31.5205043,
+  "lon": 74.352013
+ },
+ {
+  "kind": "bank",
+  "name": "جے ایس بینک",
+  "name_en": "JS Bank",
+  "lat": 31.5194955,
+  "lon": 74.351236
+ },
+ {
+  "kind": "shop:designer_clothes_shop",
+  "name": "SUFFUSE",
+  "name_en": "",
+  "lat": 31.5189628,
+  "lon": 74.3515074
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Tenth Avenue Mall",
+  "name_en": "",
+  "lat": 31.519033,
+  "lon": 74.3521648
+ },
+ {
+  "kind": "shop:clothes",
+  "name": "BEECHTREE",
+  "name_en": "",
+  "lat": 31.5212415,
+  "lon": 74.3485358
+ },
+ {
+  "kind": "restaurant",
+  "name": "Tabaq Restaurant",
+  "name_en": "",
+  "lat": 31.5164556,
+  "lon": 74.3522603
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Pace Shopping Mall",
+  "name_en": "",
+  "lat": 31.5159275,
+  "lon": 74.3522268
+ },
+ {
+  "kind": "fast_food",
+  "name": "ہارڈیز",
+  "name_en": "Hardee's",
+  "lat": 31.5095218,
+  "lon": 74.3508681
+ },
+ {
+  "kind": "fuel",
+  "name": "ٹوٹل",
+  "name_en": "Total",
+  "lat": 31.5089999,
+  "lon": 74.3505538
+ },
+ {
+  "kind": "shop:furniture",
+  "name": "Heaven Furniture",
+  "name_en": "",
+  "lat": 31.5077588,
+  "lon": 74.3505346
+ },
+ {
+  "kind": "bank",
+  "name": "First Women Bank",
+  "name_en": "",
+  "lat": 31.5131747,
+  "lon": 74.3480867
+ },
+ {
+  "kind": "shop:medical_supply",
+  "name": "The Schazoo Pharmaceutical Laboratories (Pvt.)",
+  "name_en": "",
+  "lat": 31.5119716,
+  "lon": 74.34606
+ },
+ {
+  "kind": "bank",
+  "name": "جے ایس بینک",
+  "name_en": "JS Bank",
+  "lat": 31.5139222,
+  "lon": 74.3460362
+ },
+ {
+  "kind": "bank",
+  "name": "دبئی اسلامی بینک",
+  "name_en": "Dubai Islamic Bank",
+  "lat": 31.5207688,
+  "lon": 74.3473245
+ },
+ {
+  "kind": "bank",
+  "name": "الائیڈ بینک لمیٹڈ",
+  "name_en": "ABL",
+  "lat": 31.5200631,
+  "lon": 74.3478468
+ },
+ {
+  "kind": "bank",
+  "name": "Samba Bank",
+  "name_en": "",
+  "lat": 31.5175519,
+  "lon": 74.3452628
+ },
+ {
+  "kind": "bank",
+  "name": "اسٹینڈرڈ چارٹرڈ",
+  "name_en": "Standard Chartered",
+  "lat": 31.5156674,
+  "lon": 74.3442936
+ },
+ {
+  "kind": "bank",
+  "name": "Habib Metro Bank",
+  "name_en": "",
+  "lat": 31.5154047,
+  "lon": 74.3442403
+ },
+ {
+  "kind": "bank",
+  "name": "بينک الحبيب",
+  "name_en": "Bank Al Habib",
+  "lat": 31.5151703,
+  "lon": 74.3447197
+ },
+ {
+  "kind": "bank",
+  "name": "عسکری بینک",
+  "name_en": "Askari Bank",
+  "lat": 31.5149794,
+  "lon": 74.3449692
+ },
+ {
+  "kind": "shop:travel_agency",
+  "name": "CIN International",
+  "name_en": "",
+  "lat": 31.5168019,
+  "lon": 74.3490442
+ },
+ {
+  "kind": "restaurant",
+  "name": "Sichuan Chinese restaurant",
+  "name_en": "",
+  "lat": 31.5221428,
+  "lon": 74.3543737
+ },
+ {
+  "kind": "cafe",
+  "name": "Jade Cafe MM Alam",
+  "name_en": "",
+  "lat": 31.5085356,
+  "lon": 74.3497438
+ },
+ {
+  "kind": "shop:mall",
+  "name": "Madison Square Mall",
+  "name_en": "",
+  "lat": 31.5076727,
+  "lon": 74.3516245
+ }
+]
