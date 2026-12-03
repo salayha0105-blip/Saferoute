@@ -46,6 +46,7 @@
   .place-pop button { border:none; border-radius:12px; padding:7px 10px; font:700 13px "Nunito", sans-serif; cursor:pointer; color:#fff; }
   .place-pop .from { background:#14b8a6; } .place-pop .to { background:#ff4f7b; }
 
+  .shop { font-size:11px; line-height:18px; text-align:center; background:#fff; border-radius:50%; box-shadow:0 1px 4px rgba(0,0,0,.3); opacity:.92; }
   #walk { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:500; border:none; cursor:pointer;
           font:600 15px "Poppins", "Fredoka", sans-serif; color:#fff; padding:11px 24px; border-radius:12px;
           background:#6b2f55; box-shadow:0 10px 22px rgba(0,0,0,.35); transition:transform .15s; }
@@ -130,12 +131,18 @@ function init(d) {
   let errors = 0;
   tiles.on("tileerror", () => { if (++errors === 3) streetsLayer.addTo(map); });
 
+  map.createPane("shops").style.zIndex = 420;
+  for (const sh of d.shops || []) {
+    const icon = L.divIcon({className: "shop", html: sh.icon, iconSize: [18, 18], iconAnchor: [9, 9]});
+    L.marker(sh.pos, {icon, pane: "shops", keyboard: false}).bindTooltip(sh.name, {direction: "top", offset: [0, -8]}).addTo(map);
+  }
+
   placesLayer = L.layerGroup().addTo(map);
   for (const p of d.places) {
     const m = L.circleMarker(p.pos, {radius: 6, color: "#7c5cff", weight: 2, fillColor: "#fff", fillOpacity: 1});
-    m.bindTooltip(p.name, {direction: "top", offset: [0, -6]});
+    m.bindTooltip(p.label || p.name, {direction: "top", offset: [0, -6]});
     m.on("click", () => {
-      const html = `<b>${p.name}</b><div class="btns">
+      const html = `<b>${p.label || p.name}</b><div class="btns">
         <button class="from">🚶‍♀️ Start here</button><button class="to">🏠 Go here</button></div>`;
       const pop = L.popup({className: "place-pop", closeButton: false, offset: [0, -4]}).setLatLng(p.pos).setContent(html).openOn(map);
       const el = pop.getElement();
@@ -207,7 +214,7 @@ function update(d) {
   else slidePin(startPin, d.start.pos, 650);
   if (!goalPin) { goalPin = L.marker(d.goal.pos, {icon: pinIcon("goal"), zIndexOffset: 1000}).addTo(map); }
   else slidePin(goalPin, d.goal.pos, 650);
-  startPin.bindTooltip("Start: " + d.start.name); goalPin.bindTooltip("Destination: " + d.goal.name);
+  startPin.bindTooltip("Start: " + d.start.label); goalPin.bindTooltip("Destination: " + d.goal.label);
 
   for (const [mode, l] of Object.entries(lines)) {
     for (const layer of [l.casing, l.line, l.tip]) if (layer) fadeOut(layer);
@@ -220,7 +227,7 @@ function update(d) {
   if (!d.routes[0].shape.length) { toast(d.message || "Pick two different places 🙂"); return; }
 
   const fromGoal = d.grow_from === "goal";
-  const origin = fromGoal ? d.goal.name : d.start.name;
+  const origin = fromGoal ? d.goal.label : d.start.label;
   toast(`${fromGoal ? "🏠" : "🚶‍♀️"} Drawing from <b>${origin}</b>…`);
 
   setTimeout(() => { if (my === gen) grow(d, fromGoal, my); }, 250);

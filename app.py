@@ -369,6 +369,49 @@ STREET_NAMES = {
 }
 
 
+# Real shops and spots (from OpenStreetMap) shown instead of junction names.
+SPOT = {
+    "Main Blvd / North curve": "Gulberg Centre", "Main Blvd / L8": "Samba Bank",
+    "Hafeez Centre": "Hafeez Centre", "Main Blvd / L9": "Pace Mall",
+    "Main Blvd / Noor Jahan": "Big City Tower", "Sir Syed / North curve": "Sapphire",
+    "Sir Syed / first side road": "Molecule Coffee", "Sir Syed / L8": "Ambassador Travel",
+    "Sir Syed / Hafeez road": "Askari Bank", "Sir Syed / L9": "Bank Al Habib",
+    "Sir Syed south end": "Aashiana Shopping Centre", "Crumble (MM Alam)": "Cafe Zouk",
+    "Junaid Jamshed (MM Alam)": "Blue Mall", "MM Alam middle": "Sana Safinaz",
+    "Tehzeeb Bakers (MM Alam)": "Pizza Hut", "MM Alam / Tariq Road": "Hardee's",
+    "MM Alam roundabout": "Hussain Chowk", "Tipu Road north": "Tipu Road (north)",
+    "Tipu Road middle": "Tipu Road (middle)", "Tipu Road south": "Gourmet Bakers",
+    "Dopatta Gali top": "CIN International", "Dopatta Gali / L11": "Dopatta Gali (north)",
+    "Dopatta Gali / Hafeez road": "JS Bank", "Dopatta Gali / L10": "Dopatta Gali (south)",
+    "Parking loop": "Liberty Market", "Hafeez road bend": "First Women Bank",
+    "Lane junction (L10/L12)": "Back lane, Tariq Road", "Tariq Road bend": "Liberty Plaza",
+    "Noor Jahan first junction": "H. Karim Buksh", "Dopatta Gali / Noor Jahan": "Benazir Kulfa",
+    "Noor Jahan / L14": "Gully Bites",
+}
+SHOP_ICON = {"mall": "🏬", "marketplace": "🛍️", "clothes": "👗", "bank": "🏦", "fuel": "⛽", "cafe": "☕",
+             "coffee": "☕", "fast_food": "🍔", "bakery": "🥐", "ice_cream": "🍦", "supermarket": "🛒"}
+
+
+def spot(node):
+    return SPOT.get(node, node)
+
+
+@st.cache_data
+def shops_for_map(streets):
+    points = [p for line in streets for p in line]
+    near = lambda a: min(((a[0] - b[0]) * 111000) ** 2 + ((a[1] - b[1]) * 95000) ** 2 for b in points) < 45 ** 2
+    with open(os.path.join(DATA, "shops.json")) as f:
+        rows = json.load(f)
+    seen, out = set(), []
+    for r in rows:
+        icon = SHOP_ICON.get(r["kind"].replace("shop:", ""))
+        name = r["name_en"] or r["name"]
+        if icon and name.lower() not in seen and near((r["lat"], r["lon"])):
+            seen.add(name.lower())
+            out.append({"name": name, "icon": icon, "pos": [r["lat"], r["lon"]]})
+    return out
+
+
 def street_name(segment_id):
     letters = segment_id.rstrip("0123456789")
     return STREET_NAMES.get(letters, segment_id)
@@ -432,7 +475,7 @@ HTML = r"""
   :root { --card:#2b2b30; --ink:#ececf0; --muted:#a6a6ae; --me:#4e2140; --him:#35353b; --accent:#ececf0; --rose:#6b2f55; }
   * { box-sizing:border-box; font-family:"Poppins", system-ui, sans-serif; }
   body { margin:0; background:transparent; color:var(--ink); }
-  .wrap { display:flex; flex-direction:column; gap:10px; }
+  .wrap { display:flex; flex-direction:column; gap:4px; }
   #stage { width:100%; height:260px; flex:none; overflow:hidden; position:relative; border-radius:26px;
            background: transparent; }
   #stage canvas { display:block; }
@@ -570,9 +613,9 @@ function fit() {
   try {
     const fe = window.frameElement, top = fe.getBoundingClientRect().top;
     if (top <= 0) return;
-    const avail = Math.max(330, window.parent.innerHeight - top - 24);
+    const avail = Math.max(330, window.parent.innerHeight - top - 70);
     const chat = document.querySelector(".chat").offsetHeight;
-    document.getElementById("stage").style.height = Math.max(150, Math.min(360, avail - chat - 10)) + "px";
+    document.getElementById("stage").style.height = Math.max(150, Math.min(300, avail - chat - 10)) + "px";
     const h = Math.min(avail, document.querySelector(".wrap").offsetHeight + 4) + "px";
     fe.style.height = h; const box = fe.closest(".stElementContainer") || fe.parentElement;
     for (const [k, v] of [["height", h], ["min-height", "0"], ["flex", "0 0 " + h]]) box.style.setProperty(k, v, "important");
@@ -786,8 +829,8 @@ with st.sidebar:
     sidebar_brand()
     walk_tab, contacts_tab, checkin_tab = st.tabs(["Walk", "Contacts", "Check-in"])
     with walk_tab, st.container(key="card_plan"):
-        start = st.selectbox("From", nodes, key="from_sel")
-        goal = st.selectbox("To", nodes, key="to_sel")
+        start = st.selectbox("From", nodes, key="from_sel", format_func=spot)
+        goal = st.selectbox("To", nodes, key="to_sel", format_func=spot)
         st.button("⇅ Swap", on_click=swap_places, use_container_width=True)
         hour_label = st.select_slider("Time", HOURS, value="11 PM")
         slot_label = hour_to_slot(hour_label)
@@ -824,7 +867,7 @@ def compute_routes(start, goal, slot):
 @st.cache_data
 def map_basics():
     G = build_graph()
-    places = [{"name": n, "pos": list(G.nodes[n]["pos"])} for n in sorted(G.nodes)]
+    places = [{"name": n, "label": spot(n), "pos": list(G.nodes[n]["pos"])} for n in sorted(G.nodes)]
     streets = [[list(p) for p in d["shape"]] for *_, d in G.edges(data=True)]
     return places, streets, list(G.nodes["Hafeez road bend"]["pos"])
 
@@ -835,7 +878,7 @@ same_place = start == goal
 if same_place:
     routes, notes = {m: {"path": [start], "info": {"length_m": 0, "avg_risk": 0.0, "avg_safety": 1.0, "band": "-", "segments": []},
                          "shape": []} for m in MODES}, []
-    here = (start, "-")
+    here = (spot(start), "-")
 else:
     routes, notes, here = compute_routes(start, goal, SLOT_NAMES[slot_label])
 
@@ -872,13 +915,14 @@ map_data = {
                 "length_m": routes[m]["info"]["length_m"], "avg_safety": routes[m]["info"]["avg_safety"],
                 "band": routes[m]["info"]["band"], "shape": [list(p) for p in routes[m]["shape"]]}
                for m in MODES],
-    "start": {"name": start, "pos": pos[start]},
-    "goal": {"name": goal, "pos": pos[goal]},
+    "start": {"name": start, "label": spot(start), "pos": pos[start]},
+    "goal": {"name": goal, "label": spot(goal), "pos": pos[goal]},
     "grow_from": grow_from,
     "slot": slot_label,
     "centre": centre,
     "places": places,
     "streets": streets,
+    "shops": shops_for_map(streets),
     "walk_notes": notes,
     "contacts": st.session_state.contacts,
     "message": "Pick two different places 🙂" if same_place else "",
@@ -908,7 +952,7 @@ with dist_tab:
                    f'<b>{routes[m]["info"]["length_m"]} m</b></div>' for m in MODES)
     st.markdown(f'<div class="info"><div class="big">{ROUTE_STYLE[chosen][1]} {NAMES[chosen]} · '
                 f'{info["length_m"] / 1000:.2f} km</div>'
-                f'<div class="sub">{start} → {goal}</div>{rows}</div>', unsafe_allow_html=True)
+                f'<div class="sub">{spot(start)} → {spot(goal)}</div>{rows}</div>', unsafe_allow_html=True)
 
 with risk_tab:
     rows = "".join(f'<div class="row"><span>{ROUTE_STYLE[m][1]} {NAMES[m]}</span>'
